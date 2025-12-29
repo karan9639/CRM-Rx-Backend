@@ -45,14 +45,17 @@ const userSchema = new Schema({
         type: String,
         required: false,
         trim: true,
+        default: null,
     },
 
     refreshToken: {
         type: String,
+        select: false,
     }
 }, {timestamps: true});
 
 userSchema.index({email: 1}, {unique: true});
+userSchema.index({ phone: 1 }, { unique: true });
 userSchema.index({ role: 1 });
 userSchema.index({ location: 1 });
 userSchema.index({role: 1, location: 1});
@@ -65,7 +68,7 @@ userSchema.pre("save", async function(next){
     }
 
     this.password = await bcrypt.hash(this.password, 12);
-    return next();
+    return next;
 });
 
 userSchema.methods.isPasswordCorrect = async function(password){
@@ -73,9 +76,8 @@ userSchema.methods.isPasswordCorrect = async function(password){
 };
 
 userSchema.methods.generateAccessToken = async function(){
-    const accessToken = await jwt.sign(
+    const accessToken =  jwt.sign(
         {
-            fullname: this.fullname,
             email: this.email,
             role: this.role,
             id: this._id,
@@ -92,7 +94,7 @@ userSchema.methods.generateAccessToken = async function(){
 };
 
 userSchema.methods.generateRefreshToken = async function(){
-    const refreshToken = await jwt.sign(
+    const refreshToken =  jwt.sign(
         {
             id: this._id
         }, 
