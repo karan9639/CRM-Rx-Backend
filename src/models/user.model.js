@@ -61,6 +61,14 @@ userSchema.index({ location: 1 });
 userSchema.index({role: 1, location: 1});
 userSchema.index({ createdAt: -1 });
 
+userSchema.set("toJSON", {
+  transform(doc, ret) {
+    delete ret.password;
+    delete ret.refreshToken;
+    delete ret.__v;
+    return ret;
+  },
+});
 
 userSchema.pre("save", async function(next){
     if(!this.isModified("password")){
