@@ -12,13 +12,11 @@ const registerUser = asyncHandler(async (request, response) => {
         throw new apiError(400, "Passwords don't match")
     }
 
-    const foundUser = await User.findOne({email: email}).select("password");
+    const foundUser = await User.findOne({email: email});
 
     if(foundUser){
         throw new apiError(400, "User with this email already exists")
     }
-
-    const token = await generateRefreshToken();
 
     const user = await User.create({
         fullname,
@@ -26,7 +24,6 @@ const registerUser = asyncHandler(async (request, response) => {
         email,
         role,
         location,
-        refreshToken: token,
         password,
     });
 
