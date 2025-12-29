@@ -20,4 +20,9 @@ app.use(urlencoded({extended: true, limit: "20kb"}));
 app.use(cookieParser());
 app.use(express.static("public"));
 
+//importing Routes
+import userRoute from "./routes/user.routes.js";
+
+app.use("/api/v1/user", userRoute);
+
 export {app};
