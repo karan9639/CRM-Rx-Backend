@@ -1,4 +1,5 @@
-import { generateRefreshToken } from "../../utils/generateTokens.js";
+import { accessTokenOptions, refreshTokenOptions } from "../../constants.js";
+import { generateAccessToken, generateRefreshToken } from "../../utils/generateTokens.js";
 import { apiError, apiResponse, asyncHandler, User } from "../allImports.js";
 
 const loginUser = asyncHandler(async (request, response) => {
@@ -24,11 +25,14 @@ const loginUser = asyncHandler(async (request, response) => {
         throw new apiError(401, "Incorrect password")
     }
 
-    const token = await generateRefreshToken(foundUser._id);
-    foundUser.refreshToken = token;
+    const refreshToken = await generateRefreshToken(foundUser._id);
+    const accessToken = await generateAccessToken(foundUser);
+    foundUser.refreshToken = refreshToken;
     foundUser.save({validateBeforeSave: false});
 
     return response.status(200)
+    .cookie("accessToken", accessToken, accessTokenOptions)
+    .cookie("refreshToken", refreshToken, refreshTokenOptions)
     .json(
         new apiResponse(200, foundUser, "Loggedin successfully")
     )
