@@ -2,10 +2,6 @@ import { User } from "../models/user.model.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { apiError } from "../utils/apiError.js";
 import { apiResponse } from "../utils/apiResponse.js";
+import { options } from "../utils/options.js";
 
-export {
-    User, 
-    asyncHandler,
-    apiError,
-    apiResponse,
-};
+export { User, asyncHandler, apiError, apiResponse, options };
