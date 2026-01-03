@@ -25,6 +25,7 @@ const avatarUpdate = asyncHandler(async (req, res) => {
   const publicId = user?.publicId;
 
   const response = await uploadOnCloudinary(localFilePath);
+ 
   if (!response) {
     throw new apiError(400, "Unable to upload image, please try again");
   }
