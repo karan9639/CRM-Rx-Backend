@@ -50,7 +50,7 @@ const profileUpdate = asyncHandler(async (req, res) => {
     throw new apiError(403, "Authentication failed");
   }
 
-  const { fullname, location } = req.body;
+  const { fullname, location, number } = req.body;
   const user = await User.findById(userId);
   if (!user) {
     throw new apiError(404, "User doesn't exists");
@@ -58,6 +58,7 @@ const profileUpdate = asyncHandler(async (req, res) => {
 
   if (fullname !== undefined) user.fullname = fullname;
   if (location !== undefined) user.location = location;
+  if (number !== undefined) user.number = number;
 
   await user.save();
   return res

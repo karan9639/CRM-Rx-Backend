@@ -1,7 +1,7 @@
-// import dotenv from "dotenv";
-// dotenv.config({
-//   path: "./.env",
-// });
+import dotenv from "dotenv";
+dotenv.config({
+  path: "./.env",
+});
 
 import express, { urlencoded } from "express";
 import cookieParser from "cookie-parser";
