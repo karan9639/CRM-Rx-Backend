@@ -3,15 +3,15 @@ import { registerUser } from "../controllers/userControllers/registerUser.contro
 import { loginUser } from "../controllers/userControllers/loginUser.controller.js";
 import { logoutUser } from "../controllers/userControllers/logoutUser.controller.js";
 import { authentication } from "../middlewares/auth.middleware.js";
-import { refreshAccessToken } from "../controllers/userControllers/refreshAccessToken.js";
+import { refreshAccessToken } from "../controllers/userControllers/refreshAccessToken.controller.js";
 import {
   avatarUpdate,
   profileUpdate,
-} from "../controllers/userControllers/profileUpdate.js";
+} from "../controllers/userControllers/profileUpdate.controller.js";
 import { upload } from "../utils/multer.js";
-import { getSingleUser } from "../controllers/userControllers/getSingleUser.js";
-import { getAllUser } from "../controllers/userControllers/getAllUser.js";
-import { forgotPassword } from "../controllers/userControllers/forgotPassword.js";
+import { getSingleUser } from "../controllers/userControllers/getSingleUser.controller.js";
+import { getAllUser } from "../controllers/userControllers/getAllUser.controller.js";
+import { forgotPassword } from "../controllers/userControllers/forgotPassword.controller.js";
 const router = Router();
 
 //POST
@@ -27,8 +27,8 @@ router.route("/logout").post(logoutUser);
 //PUT
 
 router
-  .route("/avatar-update/:userId")
-  .post(upload.single("image"), avatarUpdate);
+  .route("/avatar-update")
+  .patch(upload.single("image"), avatarUpdate);
 
 router.route("/profile-update/:userId").put(profileUpdate);
 router.route("/get-single-user/:userId").get(getSingleUser);

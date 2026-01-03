@@ -6,7 +6,7 @@ import {
   apiError,
   apiResponse,
   asyncHandler,
-} from "../../controllers/allImports.js";
+} from "../allImports.js";
 
 const refreshAccessToken = asyncHandler(async (req, res) => {
   const refreshTokenFromClient =

@@ -6,25 +6,16 @@ import {
 } from "../../utils/cloudinary.js";
 
 const avatarUpdate = asyncHandler(async (req, res) => {
-  const { userId } = req.params;
-
-  if (!isValidObjectId(userId)) {
-    throw new apiError(400, "UserId is not valid");
-  }
-
   const localFilePath = req.file?.path;
   if (!localFilePath) {
     throw new apiError(404, "File Not found");
   }
 
-  if (userId.toString() !== req.user?._id.toString()) {
-    throw new apiError(403, "Authentication failed");
-  }
-
-  const user = await User.findById(userId);
+  const user = await User.findById(req.user?._id);
   const publicId = user?.publicId;
 
   const response = await uploadOnCloudinary(localFilePath);
+
   if (!response) {
     throw new apiError(400, "Unable to upload image, please try again");
   }
@@ -41,17 +32,8 @@ const avatarUpdate = asyncHandler(async (req, res) => {
 });
 
 const profileUpdate = asyncHandler(async (req, res) => {
-  const { userId } = req.params;
-  if (!isValidObjectId(userId)) {
-    throw new apiError(400, "UserId is not valid");
-  }
-
-  if (userId?.toString() !== req.user?._id.toString()) {
-    throw new apiError(403, "Authentication failed");
-  }
-
   const { fullname, location, number } = req.body;
-  const user = await User.findById(userId);
+  const user = await User.findById(req.user?._id);
   if (!user) {
     throw new apiError(404, "User doesn't exists");
   }
