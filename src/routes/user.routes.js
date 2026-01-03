@@ -14,27 +14,28 @@ import { getAllUser } from "../controllers/userControllers/getAllUser.controller
 import { forgotPassword } from "../controllers/userControllers/forgotPassword.controller.js";
 const router = Router();
 
-//POST
+//Unauthorised Routes
 router.route("/register").post(registerUser);
 router.route("/login").post(loginUser);
 
-//GET
-router.route("/refresh-access-token").post(refreshAccessToken);
+//-----------------------------------------------Authorized Routes----------------------------------------------------------------
 
+//Authentication Middleware
 router.use(authentication);
+
+//POST
 router.route("/logout").post(logoutUser);
 
-//PUT
-
-router
-  .route("/avatar-update")
-  .patch(upload.single("image"), avatarUpdate);
-
-router.route("/profile-update/:userId").put(profileUpdate);
-router.route("/get-single-user/:userId").get(getSingleUser);
+//GET
 router.route("/get-all-user").get(getAllUser);
+router.route("/get-single-user/:userId").get(getSingleUser);
 
-router.route("/forgot-password").post(forgotPassword);
+//PUT
+router.route("/profile-update/:userId").put(profileUpdate);
+
 //PATCH
+router.route("/avatar-update/:userId").patch(upload.single("image"), avatarUpdate);
+router.route("/refresh-access-token").patch(refreshAccessToken);
+router.route("/forgot-password").patch(forgotPassword);
 
 export default router;
