@@ -43,6 +43,7 @@ const userSchema = new Schema({
 
     image: {
         type: String,
+        publicId: String,
         required: false,
         trim: true,
         default: null,

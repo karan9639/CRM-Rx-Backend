@@ -1,13 +1,10 @@
-import {
-  apiError,
-  apiResponse,
-  asyncHandler,
-  options,
-} from "../allImports.js";
+import { apiError, apiResponse, asyncHandler, options } from "../allImports.js";
 
 const logoutUser = asyncHandler(async (req, res) => {
   const user = req.user;
-
+  if (!user) {
+    throw new apiError(404, "user not found");
+  }
   await user.updateOne(
     {
       $unset: {

@@ -41,9 +41,7 @@ const loginUser = asyncHandler(async (req, res) => {
     .status(200)
     .cookie("accessToken", accessToken, accessTokenOptions)
     .cookie("refreshToken", refreshToken, refreshTokenOptions)
-    .json(
-      new apiResponse(200, { _id: foundUser._id }, "User Loggedin successfully")
-    );
+    .json(new apiResponse(200, { foundUser }, "User Loggedin successfully"));
 });
 
 export { loginUser };

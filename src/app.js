@@ -1,11 +1,11 @@
+// import dotenv from "dotenv";
+// dotenv.config({
+//   path: "./.env",
+// });
+
 import express, { urlencoded } from "express";
-import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-
-dotenv.config({
-  path: "./.env",
-});
 
 const app = express();
 
@@ -22,7 +22,6 @@ app.use(express.static("public"));
 
 //importing Routes
 import userRoute from "./routes/user.routes.js";
-
 app.use("/api/v1/user", userRoute);
 
 export { app };
