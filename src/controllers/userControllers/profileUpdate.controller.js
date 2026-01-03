@@ -5,20 +5,36 @@ import {
   deleteFromCloudinary,
 } from "../../utils/cloudinary.js";
 
+// <----------------avatarUpdate--------------------->
+
 const avatarUpdate = asyncHandler(async (req, res) => {
   const localFilePath = req.file?.path;
   if (!localFilePath) {
     throw new apiError(404, "File Not found");
   }
 
-  const user = await User.findById(req.user?._id);
-  const publicId = user?.publicId;
+  const user = await User.findById({ _id: req.user?._id });
+  if (!user) {
+    throw new apiError(404, "User doesn't exist");
+  }
+  const previousStoredPublicId = user.publicId;
 
   const response = await uploadOnCloudinary(localFilePath);
-
   if (!response) {
     throw new apiError(400, "Unable to upload image, please try again");
   }
+  const { secure_url, public_id } = response;
+
+  await User.findOneAndUpdate(
+    { _id: req.user?._id },
+    {
+      image: secure_url,
+      publicId: public_id,
+    },
+    { new: true }
+  );
+
+  await deleteFromCloudinary(previousStoredPublicId);
 
   return res
     .status(200)
@@ -30,6 +46,31 @@ const avatarUpdate = asyncHandler(async (req, res) => {
       )
     );
 });
+
+// <---------------removeAvatarPermanently------------------>
+
+const removeAvatarPermanently = asyncHandler(async (req, res) => {
+  const user = await User.findById({ _id: req.user?._id });
+  if (!user) {
+    throw new apiError(404, "User doesn't exist");
+  }
+
+  const publicId = user.publicId;
+  if (!publicId) {
+    throw new apiError(404, "Image doesn't exist");
+  }
+
+  await user.updateOne({ image: null, publicId: null });
+  await deleteFromCloudinary(publicId);
+
+  return res
+    .status(200)
+    .json(
+      new apiResponse(200, { publicId: publicId }, "Image deleted Successfully")
+    );
+});
+
+// <---------------profileUpdate------------------------>
 
 const profileUpdate = asyncHandler(async (req, res) => {
   const { fullname, location, number } = req.body;
@@ -48,4 +89,4 @@ const profileUpdate = asyncHandler(async (req, res) => {
     .json(new apiResponse(200, user, "Details Updated Successfully"));
 });
 
-export { avatarUpdate, profileUpdate };
+export { avatarUpdate, profileUpdate, removeAvatarPermanently };

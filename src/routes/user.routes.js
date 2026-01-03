@@ -7,6 +7,7 @@ import { refreshAccessToken } from "../controllers/userControllers/refreshAccess
 import {
   avatarUpdate,
   profileUpdate,
+  removeAvatarPermanently,
 } from "../controllers/userControllers/profileUpdate.controller.js";
 import { upload } from "../utils/multer.js";
 import { getSingleUser } from "../controllers/userControllers/getSingleUser.controller.js";
@@ -31,11 +32,14 @@ router.route("/get-all-user").get(getAllUser);
 router.route("/get-single-user/:userId").get(getSingleUser);
 
 //PUT
-router.route("/profile-update/:userId").put(profileUpdate);
+router.route("/profile-update").put(profileUpdate);
 
 //PATCH
-router.route("/avatar-update/:userId").patch(upload.single("image"), avatarUpdate);
+router.route("/avatar-update").patch(upload.single("image"), avatarUpdate);
 router.route("/refresh-access-token").patch(refreshAccessToken);
 router.route("/forgot-password").patch(forgotPassword);
 
+
+// delete
+router.route('/remove-avatar-permanently').delete(removeAvatarPermanently);
 export default router;
