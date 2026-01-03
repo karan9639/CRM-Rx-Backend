@@ -28,10 +28,16 @@ const companyPersonSchema = new Schema({
     },   
     
     company: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Company",
-            required: true,
-        }
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Company",
+        required: true,
+    },
+
+    companyPersonCreatedBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true,
+    },
 
 }, {timestamps: true});
 
