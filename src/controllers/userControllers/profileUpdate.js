@@ -8,8 +8,8 @@ import {
 const avatarUpdate = asyncHandler(async (req, res) => {
   const { userId } = req.params;
 
-  if (!userId) {
-    throw new apiError(404, "User not found");
+  if (!isValidObjectId(userId)) {
+    throw new apiError(400, "UserId is not valid");
   }
 
   const localFilePath = req.file?.path;
@@ -18,7 +18,7 @@ const avatarUpdate = asyncHandler(async (req, res) => {
   }
 
   if (userId.toString() !== req.user?._id.toString()) {
-    throw new apiError(409, "Authentication failed");
+    throw new apiError(403, "Authentication failed");
   }
 
   const user = await User.findById(userId);
