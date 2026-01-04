@@ -41,7 +41,7 @@ const companyPersonSchema = new Schema({
 
 }, {timestamps: true});
 
-userSchema.index({email: 1}, {unique: true, sparse: true});
-userSchema.index({phone: 1}, {unique: true, sparse: true});
+companyPersonSchema.index({email: 1}, {unique: true, sparse: true});
+companyPersonSchema.index({phone: 1}, {unique: true, sparse: true});
 
 export const CompanyPerson = mongoose.model("CompanyPerson", companyPersonSchema);

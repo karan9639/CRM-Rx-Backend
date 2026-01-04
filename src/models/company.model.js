@@ -7,7 +7,7 @@ const companySchema = new Schema({
         trim: true,
     },
 
-    addressLine1: {
+    companyAddressLine1: {
         type: String,
         required: true,
         trim: true, 
