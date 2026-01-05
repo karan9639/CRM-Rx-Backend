@@ -1,15 +1,18 @@
 import { Router } from "express";
 import { authentication } from "../middlewares/auth.middleware.js";
-import { companyDetails } from "../controllers/companyControllers/companydetails.controller.js";
-import { companyPerson } from "../controllers/companyControllers/companyPerson.controller.js";
-
+import { getAllCompaniesProfile } from "../controllers/companyControllers/getAllCompanyProfile.controller.js";
+import { getAllCompanyPersonProfile } from "../controllers/companyControllers/getAllCompanyPersonProfile.controller.js";
+import { createCompanyProfile } from "../controllers/companyControllers/createCompanyProfile.controller.js";
+import { createCompanyPersonProfile } from "../controllers/companyControllers/createCompanyPersonProfile.controller.js";
 const router = Router();
 
 router.use(authentication);
 
-// <-----------CompanyModel-------------------------->
-router.route("/company-details").post(companyDetails);
+// <-----------------CompanyModel-------------------------->
+router.route('/create-company-profile').post(createCompanyProfile)
+router.route("/get-all-companies-profile").get(getAllCompaniesProfile);
 
-// <----------CompanyPerson--------------------------->
-router.route("/company-person-details").post(companyPerson);
+// <------------------CompanyPerson--------------------------->
+router.route('/create-company-person-profile').post(createCompanyPersonProfile);
+router.route("/get-company-person-details").get(getAllCompanyPersonProfile);
 export default router;

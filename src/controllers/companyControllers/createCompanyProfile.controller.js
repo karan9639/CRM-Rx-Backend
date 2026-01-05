@@ -1,7 +1,7 @@
-import { Company } from "../../models/company.model.js";
 import { apiError, apiResponse, asyncHandler } from "../allImports.js";
+import { Company } from "../../models/company.model.js";
 
-const companyDetails = asyncHandler(async (req, res) => {
+const createCompanyProfile = asyncHandler(async (req, res) => {
   const {
     companyName,
     companyAddressLine1,
@@ -16,9 +16,12 @@ const companyDetails = asyncHandler(async (req, res) => {
       companyCity,
       companyPincode,
       companyState,
-    ].some((emptyField) => emptyField === "")
+    ].some(
+      (inputField) =>
+        inputField === undefined || inputField.toString().trim() === ""
+    )
   ) {
-    throw new apiError(400, "All fields are Mandatory");
+    throw new apiError(400, "All fields are required");
   }
 
   if (!req.user || !req.user?._id) {
@@ -45,4 +48,4 @@ const companyDetails = asyncHandler(async (req, res) => {
     );
 });
 
-export { companyDetails };
+export { createCompanyProfile };

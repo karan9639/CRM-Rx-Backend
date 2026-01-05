@@ -1,18 +1,15 @@
 import { CompanyPerson } from "../../models/companyPerson.model.js";
 import { apiError, apiResponse, asyncHandler } from "../allImports.js";
 
-const companyPerson = asyncHandler(async (req, res) => {
+const createCompanyPersonProfile = asyncHandler(async (req, res) => {
   const { fullname, role, phone, email, company } = req.body;
   if (
     [fullname, role, phone, email, company].some(
-      (emptyField) => emptyField === ""
+      (inputField) =>
+        inputField === undefined || inputField.toString().trim() === ""
     )
   ) {
-    throw new apiError(400, "All fields are mandatory");
-  }
-
-  if (!req.user || !req.user?._id) {
-    throw new apiError(401, "Unauthorized");
+    throw new apiError(400, "All fields are required");
   }
   
   const companyPersonDetail = await CompanyPerson.create({
@@ -21,7 +18,7 @@ const companyPerson = asyncHandler(async (req, res) => {
     phone,
     email,
     company,
-    companyPersonCreatedBy: req.user?._id,
+    companyPersonCreatedBy: req.user?._id
   });
 
   return res
@@ -35,4 +32,4 @@ const companyPerson = asyncHandler(async (req, res) => {
     );
 });
 
-export { companyPerson };
+export { createCompanyPersonProfile };
