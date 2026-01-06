@@ -45,6 +45,5 @@ companySchema.index({ companyPincode: 1 });
 companySchema.index({ companyState: 1 });
 companySchema.index({ companyCity: 1 });
 companySchema.index({ companyCreatedBy: 1 });
-// companySchema.index({ companyName: 1 });
 
 export const Company = mongoose.model("Company", companySchema);
