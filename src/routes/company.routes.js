@@ -15,6 +15,6 @@ router.route("/get-all-companies-profile").get(getAllCompaniesProfile);
 router.route('/update-created-company-profile/:companyId').patch(updateCreatedCompanyProfile);
 
 // <------------------CompanyPerson--------------------------->
-router.route('/create-company-person-profile').post(createCompanyPersonProfile);
+router.route('/create-company-person-profile/:companyId').post(createCompanyPersonProfile);
 router.route("/get-company-person-details").get(getAllCompanyPersonProfile);
 export default router;
