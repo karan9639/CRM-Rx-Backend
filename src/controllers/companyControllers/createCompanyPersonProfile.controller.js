@@ -12,6 +12,7 @@ const createCompanyPersonProfile = asyncHandler(async (req, res) => {
     throw new apiError(400, "All fields are required");
   }
   
+
   const companyPersonDetail = await CompanyPerson.create({
     fullname,
     role,

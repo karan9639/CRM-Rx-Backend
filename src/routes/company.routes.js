@@ -4,6 +4,7 @@ import { getAllCompaniesProfile } from "../controllers/companyControllers/getAll
 import { getAllCompanyPersonProfile } from "../controllers/companyControllers/getAllCompanyPersonProfile.controller.js";
 import { createCompanyProfile } from "../controllers/companyControllers/createCompanyProfile.controller.js";
 import { createCompanyPersonProfile } from "../controllers/companyControllers/createCompanyPersonProfile.controller.js";
+import { updateCreatedCompanyProfile } from "../controllers/companyControllers/updateCreatedCompanyProfile.controller.js";
 const router = Router();
 
 router.use(authentication);
@@ -11,6 +12,7 @@ router.use(authentication);
 // <-----------------CompanyModel-------------------------->
 router.route('/create-company-profile').post(createCompanyProfile)
 router.route("/get-all-companies-profile").get(getAllCompaniesProfile);
+router.route('/update-created-company-profile/:companyId').patch(updateCreatedCompanyProfile);
 
 // <------------------CompanyPerson--------------------------->
 router.route('/create-company-person-profile').post(createCompanyPersonProfile);

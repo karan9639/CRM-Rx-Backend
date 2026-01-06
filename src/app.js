@@ -25,6 +25,6 @@ import userRoute from "./routes/user.routes.js";
 import companyRoute from "./routes/company.routes.js";
 
 app.use("/api/v1/user", userRoute);
-app.use("/api/v1/user", companyRoute);
+app.use("/api/v1/user/company", companyRoute);
 
 export { app };
