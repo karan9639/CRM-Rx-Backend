@@ -2,7 +2,7 @@ import { isValidObjectId } from "mongoose";
 import { Company } from "../../models/company.model.js";
 import { apiError, apiResponse, asyncHandler } from "../allImports.js";
 
-const updateCreatedCompanyProfile = asyncHandler(async (req, res) => {
+const updateCompanyProfile = asyncHandler(async (req, res) => {
   const { companyId } = req.params;
 
   if (!isValidObjectId(companyId)) {
@@ -20,18 +20,15 @@ const updateCreatedCompanyProfile = asyncHandler(async (req, res) => {
   const updatedFields = {};
   for (const fields of allowedFields) {
     if (req.body[fields] !== undefined) {
-      updatedFields[fields] =
-        typeof req.body[fields] === "string"
-          ? req.body[fields].trim()
-          : req.body[fields];
+      updatedFields[fields] = req.body[fields].trim();
     }
   }
-  
-   if (!Object.keys(updatedFields).length) {
+
+  if (!Object.keys(updatedFields).length) {
     throw new apiError(400, "No valid fields provided for update");
   }
 
-  const updatedCompany = await Company.findOneAndUpdate(
+  const updatedCompanyProfile = await Company.findOneAndUpdate(
     { _id: companyId },
     {
       $set: updatedFields,
@@ -44,10 +41,10 @@ const updateCreatedCompanyProfile = asyncHandler(async (req, res) => {
     .json(
       new apiResponse(
         200,
-        updatedCompany,
+        updatedCompanyProfile,
         "company profile updated successfully"
       )
     );
 });
 
-export { updateCreatedCompanyProfile };
+export { updateCompanyProfile };
