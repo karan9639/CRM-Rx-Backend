@@ -16,8 +16,8 @@ const companyVisitSchema = new mongoose.Schema(
 
     status: {
         type: String,
-        enum: ["DRAFT", "IN_PROGRESS", "COMPLETED"],
-        default: "DRAFT",
+        enum: ["PENDING", "IN_PROGRESS", "COMPLETED"],
+        default: "PENDING",
     },
 
     //CHECK-IN (Step-1)----------------------------------------------------------------------------------------------------------
