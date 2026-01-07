@@ -24,7 +24,7 @@ const updateCompanyProfile = asyncHandler(async (req, res) => {
     }
   }
 
-  if (!Object.keys(updatedFields).length) {
+  if (Object.keys(updatedFields).length===0) {
     throw new apiError(400, "No valid fields provided for update");
   }
 

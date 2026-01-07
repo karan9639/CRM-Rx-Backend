@@ -23,8 +23,9 @@ app.use(express.static("public"));
 //importing Routes
 import userRoute from "./routes/user.routes.js";
 import companyRoute from "./routes/company.routes.js";
+import visitRoute from './routes/visit.routes.js'
 
 app.use("/api/v1/user", userRoute);
 app.use("/api/v1/user/company", companyRoute);
-
+app.use('/api/v1/user/company/visit', visitRoute);
 export { app };
