@@ -6,8 +6,8 @@ const createCompanyPersonProfile = asyncHandler(async (req, res) => {
   const { fullname, role, phone, email } = req.body;
   // this is a reference of parent companyId
   const { companyId } = req.params;
-  if(!isValidObjectId(companyId)){
-    throw new apiError(400, "Invalid company Id")
+  if (!isValidObjectId(companyId)) {
+    throw new apiError(400, "Invalid company Id");
   }
   if (
     [fullname, role, phone, email].some(
