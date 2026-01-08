@@ -3,7 +3,6 @@ import { apiError, apiResponse, asyncHandler } from "../allImports.js";
 
 const updateVisitedetail = asyncHandler(async (req, res) => {
   const { companyVisitId } = req.params;
-  console.log(companyVisitId)
   const allowedFields = [
     "contactPerson",
     "meetingType",
@@ -37,7 +36,7 @@ const updateVisitedetail = asyncHandler(async (req, res) => {
     throw new apiError(400, "No valid fields provided for update");
   }
 
-  const result = await CompanyVisit(
+  const result = await CompanyVisit.findOneAndUpdate(
     { _id: companyVisitId },
     { $set: updatedDetails },
     { new: true, runValidators: true }
