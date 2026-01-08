@@ -1,6 +1,6 @@
 import { apiError, apiResponse, asyncHandler, User } from "../allImports.js";
 
-const getAllUser = asyncHandler(async (req, res) => {
+const getSalesTeam = asyncHandler(async (req, res) => {
   const salesTeam = await User.aggregate([
     {
       $match: {
@@ -26,4 +26,4 @@ const getAllUser = asyncHandler(async (req, res) => {
     .json(new apiResponse(200, {salesTeam, totalUsers: salesTeam.length}, "Sales team fetched Successfully"));
 });
 
-export { getAllUser };
+export { getSalesTeam };
