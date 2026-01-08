@@ -20,7 +20,7 @@ const registerUser = asyncHandler(async (req, res) => {
   const foundUser = await User.findOne({ email: email });
 
   if (foundUser) {
-    throw new apiError(400, "User with this email already exists");
+    throw new apiError(409, "User with this email already exists");
   }
 
   const user = await User.create({

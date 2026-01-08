@@ -11,7 +11,7 @@ import {
 } from "../controllers/userControllers/profileUpdate.controller.js";
 import { upload } from "../utils/multer.js";
 import { getSingleUser } from "../controllers/userControllers/getSingleUser.controller.js";
-import { getAllUser } from "../controllers/userControllers/getAllUser.controller.js";
+import { getSalesTeam } from "../controllers/userControllers/getSalesTeam.controller.js";
 import { forgotPassword } from "../controllers/userControllers/forgotPassword.controller.js";
 const router = Router();
 
@@ -28,7 +28,7 @@ router.use(authentication);
 router.route("/logout").post(logoutUser);
 
 //GET
-router.route("/get-all-user").get(getAllUser);
+router.route("/get-salesteam").get(getSalesTeam);
 router.route("/get-single-user/:userId").get(getSingleUser);
 
 //PUT
