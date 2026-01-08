@@ -25,11 +25,11 @@ import userRoute from "./routes/user.routes.js";
 import companyRoute from "./routes/company.routes.js";
 import visitRoute from './routes/visit.routes.js'
 import dashboardRoute from './routes/dashboard.routes.js'
-import historyRoute from './routes/history.routes.js'
+// import historyRoute from './routes/history.routes.js'
 
 app.use("/api/v1/user", userRoute);
 app.use("/api/v1/user/company", companyRoute);
 app.use('/api/v1/user/company/visit', visitRoute);
 app.use('/api/v1/user/dashboard', dashboardRoute);
-app.use('/api/v1/user/dashboard', historyRoute);
+// app.use('/api/v1/user/dashboard', historyRoute);
 export { app };
