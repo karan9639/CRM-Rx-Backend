@@ -1,5 +1,5 @@
-import { isValidObjectId } from "mongoose";
-import { apiError, apiResponse, asyncHandler } from "../allImports.js";
+import mongoose, { isValidObjectId } from "mongoose";
+import { apiError, apiResponse, asyncHandler, CompanyVisitFollowUp } from "../allImports.js";
 import { CompanyVisit } from "../../models/companyVisit.model.js";
 
 const getCompanyVisit = asyncHandler(async (req, res) => {
@@ -12,10 +12,67 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
   if (!getCompanyVisit) {
     throw new apiError(404, "Company visit not found");
   }
+
+  const followUps = await CompanyVisitFollowUp.aggregate([
+    {
+      $match: {
+        firstCompanyVisit: new mongoose.Types.ObjectId(companyVisitId),
+      }
+    },
+
+    {
+      $lookup: {
+        from: "companyvisits",
+        localField: "followUps",
+        foreignField: "_id",
+        as: "companyVisitFollowUps"
+      }
+    },
+
+    {
+      $unwind: "$companyVisitFollowUps",
+    },
+
+    {
+      $lookup: {
+        from: "users",
+        let: { salesPersonId: "$companyVisitFollowUps.salesPerson" },
+        pipeline: [
+          {
+            $match: {
+              $expr: { $eq: ["$_id", "$$salesPersonId"] },
+            },
+          },
+          {
+            $project: {
+              _id: 1,
+              fullname: 1,
+              phone: 1,
+              email: 1,
+            },
+          },
+        ],
+        as: "companyVisitFollowUps.salesPerson",
+      },
+    },
+    {
+      $unwind: {
+        path: "$companyVisitFollowUps.salesPerson",
+        preserveNullAndEmptyArrays: true,
+      },
+    },
+
+    {
+      $sort: {
+        createdAt: -1
+      }
+    }
+  ])
+
   return res
     .status(200)
     .json(
-      new apiResponse(200, getCompanyVisit, "company fetched successfully")
+      new apiResponse(200, {getCompanyVisit, followUps}, "company fetched successfully")
     );
 });
 

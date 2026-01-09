@@ -1,9 +1,9 @@
 import { isValidObjectId } from "mongoose";
-import { apiError, apiResponse, asyncHandler } from "../allImports.js";
+import { apiError, apiResponse, asyncHandler, CompanyVisitFollowUp } from "../allImports.js";
 import { CompanyVisit } from "../../models/companyVisit.model.js";
 
 const createVisitDetails = asyncHandler(async (req, res) => {
-  const {
+  let {
     company, //company id
     contactPerson,
     meetingType,
@@ -23,6 +23,8 @@ const createVisitDetails = asyncHandler(async (req, res) => {
     accuracy,
   } = req.body;
 
+  const { firstCompanyVisitId } = req?.params;
+
   if (
     longitude === undefined ||
     latitude === undefined ||
@@ -30,6 +32,20 @@ const createVisitDetails = asyncHandler(async (req, res) => {
   ) {
     throw new apiError(400, "Longitude, latitude and accuracy are required");
   }
+
+  if(outcome){
+    if(outcome === "Follow-up Needed"){
+      status = "IN_PROGRESS"
+    }
+    else if(outcome === "Not Interested" || outcome === "Deal Closed" || outcome === "Interested"){
+      status = "COMPLETED"
+    }
+
+    else if(outcome === "No Meeting"){
+      status = "PENDING"
+    }
+  }
+
   const companyVisitDetails = await CompanyVisit.create({
     salesPerson: req.user?._id,
     company,
@@ -63,6 +79,30 @@ const createVisitDetails = asyncHandler(async (req, res) => {
         checkedOutAt: new Date()
     }
   });
+
+  if(firstCompanyVisitId && typeof firstCompanyVisitId === "string" && firstCompanyVisitId.trim() !== "" && isValidObjectId(firstCompanyVisitId)){
+    // const foundCompanyVisitFollowUp = await CompanyVisitFollowUp.findOne({firstCompanyVisit: firstCompanyVisitId});
+    await CompanyVisitFollowUp.findOneAndUpdate(
+      {
+        firstCompanyVisit: firstCompanyVisitId,
+      },
+
+      {
+        $setOnInsert: {
+          firstCompanyVisit: firstCompanyVisitId,
+        },
+
+        $addToSet: {
+          followUps: companyVisitDetails._id,
+        }
+      },
+
+      {
+        new: true,
+        upsert: true,
+      }
+    )
+  }
 
   res
     .status(201)
