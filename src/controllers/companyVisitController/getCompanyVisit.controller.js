@@ -61,6 +61,12 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
         preserveNullAndEmptyArrays: true,
       },
     },
+
+    {
+      $sort: {
+        createdAt: -1
+      }
+    }
   ])
 
   return res
