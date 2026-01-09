@@ -1,5 +1,5 @@
 import { isValidObjectId } from "mongoose";
-import { apiError, apiResponse, asyncHandler } from "../allImports.js";
+import { apiError, apiResponse, asyncHandler, CompanyVisitFollowUp } from "../allImports.js";
 import { CompanyVisit } from "../../models/companyVisit.model.js";
 
 const createVisitDetails = asyncHandler(async (req, res) => {
@@ -21,6 +21,7 @@ const createVisitDetails = asyncHandler(async (req, res) => {
     longitude,
     latitude,
     accuracy,
+    firstCompanyVisitId,
   } = req.body;
 
   if (
@@ -63,6 +64,30 @@ const createVisitDetails = asyncHandler(async (req, res) => {
         checkedOutAt: new Date()
     }
   });
+
+  if(firstCompanyVisitId && typeof firstCompanyVisitId === "string" && firstCompanyVisitId.trim() !== "" && isValidObjectId(firstCompanyVisitId)){
+    // const foundCompanyVisitFollowUp = await CompanyVisitFollowUp.findOne({firstCompanyVisit: firstCompanyVisitId});
+    await CompanyVisitFollowUp.findOneAndUpdate(
+      {
+        firstCompanyVisit: firstCompanyVisitId,
+      },
+
+      {
+        $setOnInsert: {
+          firstCompanyVisit: firstCompanyVisitId,
+        },
+
+        $addToSet: {
+          followUps: companyVisitDetails._id,
+        }
+      },
+
+      {
+        new: true,
+        upsert: true,
+      }
+    )
+  }
 
   res
     .status(201)
