@@ -63,6 +63,36 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
     },
 
     {
+      $lookup: {
+        from: "companies",
+        let: {companyId: "$companyVisitFollowUps.company"},
+        pipeline: [
+          {
+            $match: {
+              $expr: {$eq: ["$_id", "$$companyId"]}
+            }
+          },
+
+          {
+            $project: {
+              _id: 1,
+              companyName: 1,
+              companyCity: 1
+            }
+          }
+        ],
+        as: "companyVisitFollowUps.company"
+      }
+    },
+
+    {
+      $unwind: {
+        path: "$companyVisitFollowUps.company",
+        preserveNullAndEmptyArrays: true,
+      },
+    },
+
+    {
       $sort: {
         createdAt: -1
       }
