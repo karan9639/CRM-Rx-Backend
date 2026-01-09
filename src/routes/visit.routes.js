@@ -8,7 +8,7 @@ const router = Router();
 
 router.use(authentication);
 router.route("/create-visit-details").post(createVisitDetails);
-router.route("/create-visit-details/:companyVisitId").post(createVisitDetails);
+router.route("/create-visit-details/:firstCompanyVisitId").post(createVisitDetails);
 router.route("/get-company-visit/:companyVisitId").get(getCompanyVisit);
 router.route('/get-all-company-visits').get(getAllCompanyVisits);
 router.route("/update-visited-details/:companyVisitId").patch(updateVisitedetail);
