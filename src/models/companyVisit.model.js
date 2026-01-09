@@ -131,13 +131,7 @@ const companyVisitSchema = new mongoose.Schema(
 //Geo indexes
 companyVisitSchema.index({ "checkIn.location": "2dsphere" });
 companyVisitSchema.index({ "checkOut.location": "2dsphere" });
-companyVisitSchema.index(
-    { salesPerson: 1 },
-    {
-        unique: true,
-        partialFilterExpression: { status: "IN_PROGRESS" },
-    }
-);
+companyVisitSchema.index({ salesPerson: 1 });
 companyVisitSchema.index({company: 1});
 companyVisitSchema.index({status: 1});
 companyVisitSchema.index(
