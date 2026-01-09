@@ -1,0 +1,66 @@
+import { Company } from "../../models/company.model.js";
+import { CompanyPerson } from "../../models/companyPerson.model.js";
+import { uploadOnCloudinary } from "../../utils/cloudinary.js";
+import { sendMail } from "../../utils/sendEmail.js";
+import { apiError, apiResponse, asyncHandler } from "../allImports.js";
+
+const sendQuotationToClient = asyncHandler(async (request, response) => {
+    const {clientEmail, subject, emailBody} = request?.body;
+    const localFilePath = request?.file?.path;
+    const {companyId} = request?.params;
+    const mimetype = request.file.mimetype;
+
+    if(!localFilePath){
+        throw new apiError(404, "File not found")
+    }
+
+    const cloudinaryResponse = await uploadOnCloudinary(localFilePath, mimetype);
+
+    if (!cloudinaryResponse) {
+        throw new apiError(400, "Unable to upload given file, please try again");
+    }
+
+    const {secure_url, public_id, resource_type, format} = cloudinaryResponse;
+
+
+    await Company.findByIdAndUpdate(
+    companyId,
+    {
+        $addToSet: {
+        quotations: {
+            url: secure_url,
+            publicId: public_id,
+            resourceType: resource_type,
+            format: format,
+        },
+        },
+    },
+    { new: true }
+    );
+
+const downloadUrl = secure_url.replace(
+  "/raw/upload/",
+  `/raw/upload/fl_attachment:${request.file.originalname}.pdf/`
+);
+
+    const foundCompanyPerson = await CompanyPerson.findOne({
+        company: companyId,
+    });
+
+    if(foundCompanyPerson?.email){
+        const email = foundCompanyPerson.email;
+        sendMail(email, subject, downloadUrl)
+    }
+
+    else{
+        sendMail(clientEmail, subject, downloadUrl)  
+    }
+
+    return response.status(200)
+    .json(
+        new apiResponse(200, {}, "Email sent successfully")
+    )
+
+});
+
+export {sendQuotationToClient}

@@ -7,6 +7,8 @@ import { createCompanyPersonProfile } from "../controllers/companyControllers/cr
 import { updateCompanyProfile } from "../controllers/companyControllers/updateCompanyProfile.controller.js";
 import { updateCompanyPersonProfile } from "../controllers/companyControllers/updateCompanyPersonProfile.controller.js";
 import { searchCompanyProfile } from "../controllers/companyControllers/searchCompanyProfile.controller.js";
+import { sendQuotationToClient } from "../controllers/emailControllers/sendQuotationToClient.controller.js";
+import { upload } from "../utils/multer.js";
 const router = Router();
 
 router.use(authentication);
@@ -16,6 +18,7 @@ router.route("/create-company-profile").post(createCompanyProfile);
 router.route("/get-all-companies-profile").get(getAllCompaniesProfile);
 router.route("/update-company-profile/:companyId").patch(updateCompanyProfile);
 router.route("/search-company-profile").get(searchCompanyProfile);
+router.route("/send-quotation/:companyId").patch(upload.single("quotations"), sendQuotationToClient);
 
 // <------------------CompanyPerson--------------------------->
 router

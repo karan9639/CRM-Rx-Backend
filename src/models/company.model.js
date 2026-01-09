@@ -32,6 +32,32 @@ const companySchema = new Schema(
       trim: true,
     },
 
+    quotations: [
+      {
+        url: {
+          type: String,
+          required: true,
+        },
+        publicId: {
+          type: String,
+          required: true,
+        },
+        resourceType: {
+          type: String,
+          enum: ["image", "raw", "video"],
+          required: true,
+        },
+        format: {
+          type: String, // pdf, jpg, png
+          required: true,
+        },
+        uploadedAt: {
+          type: Date,
+          default: Date.now,
+        },
+      }
+    ],
+
     companyCreatedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

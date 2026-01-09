@@ -12,12 +12,25 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-const uploadOnCloudinary = async (localFilepath) => {
+const getResourceType = (mimetype) => {
+  if (mimetype?.startsWith("image/")) {
+    return "image";
+  }
+  return "raw"; // pdf, doc, docx, xls, etc
+};
+
+
+const uploadOnCloudinary = async (localFilepath, mimetype) => {
   try {
     if (!localFilepath) return null;
-    const response = await cloudinary.uploader.upload(localFilepath, {
-      resource_type: "auto",
-    });
+    const resourceType = getResourceType(mimetype);
+const response = await cloudinary.uploader.upload(localFilepath, {
+  resource_type: resourceType,
+  access_mode: "public",
+  use_filename: true,          // ✅ KEEP ORIGINAL NAME
+  unique_filename: true,      // ✅ KEEP EXTENSION (.pdf)
+});
+
 
     fs.unlinkSync(localFilepath); // safe here
     return response;
