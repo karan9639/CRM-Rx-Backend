@@ -3,7 +3,7 @@ import { apiError, apiResponse, asyncHandler, CompanyVisitFollowUp } from "../al
 import { CompanyVisit } from "../../models/companyVisit.model.js";
 
 const createVisitDetails = asyncHandler(async (req, res) => {
-  const {
+  let {
     company, //company id
     contactPerson,
     meetingType,
