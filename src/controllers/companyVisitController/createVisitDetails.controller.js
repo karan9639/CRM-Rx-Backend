@@ -21,8 +21,9 @@ const createVisitDetails = asyncHandler(async (req, res) => {
     longitude,
     latitude,
     accuracy,
-    firstCompanyVisitId,
   } = req.body;
+
+  const { firstCompanyVisitId } = req?.params;
 
   if (
     longitude === undefined ||
