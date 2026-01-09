@@ -32,6 +32,20 @@ const createVisitDetails = asyncHandler(async (req, res) => {
   ) {
     throw new apiError(400, "Longitude, latitude and accuracy are required");
   }
+
+  if(outcome){
+    if(outcome === "Follow-up Needed"){
+      status = "IN_PROGRESS"
+    }
+    else if(outcome === "Not Interested" || outcome === "Deal Closed" || outcome === "Interested"){
+      status = "COMPLETED"
+    }
+
+    else if(outcome === "No Meeting"){
+      status = "PENDING"
+    }
+  }
+
   const companyVisitDetails = await CompanyVisit.create({
     salesPerson: req.user?._id,
     company,
