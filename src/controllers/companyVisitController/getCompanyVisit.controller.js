@@ -8,7 +8,10 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
     throw new apiError(400, "Invalid Object Id");
   }
 
-  const getCompanyVisit = await CompanyVisit.findOne({ _id: companyVisitId });
+  const getCompanyVisit = await CompanyVisit.findOne({ _id: companyVisitId })    
+    .populate("salesPerson", "fullname phone image")
+    .populate("company", "companyName companyCity");
+    
   if (!getCompanyVisit) {
     throw new apiError(404, "Company visit not found");
   }
@@ -58,6 +61,36 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
     {
       $unwind: {
         path: "$companyVisitFollowUps.salesPerson",
+        preserveNullAndEmptyArrays: true,
+      },
+    },
+
+    {
+      $lookup: {
+        from: "companies",
+        let: {companyId: "$companyVisitFollowUps.company"},
+        pipeline: [
+          {
+            $match: {
+              $expr: {$eq: ["$_id", "$$companyId"]}
+            }
+          },
+
+          {
+            $project: {
+              _id: 1,
+              companyName: 1,
+              companyCity: 1
+            }
+          }
+        ],
+        as: "companyVisitFollowUps.company"
+      }
+    },
+
+    {
+      $unwind: {
+        path: "$companyVisitFollowUps.company",
         preserveNullAndEmptyArrays: true,
       },
     },
