@@ -8,7 +8,10 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
     throw new apiError(400, "Invalid Object Id");
   }
 
-  const getCompanyVisit = await CompanyVisit.findOne({ _id: companyVisitId });
+  const getCompanyVisit = await CompanyVisit.findOne({ _id: companyVisitId })    
+    .populate("salesPerson", "fullname phone image")
+    .populate("company", "companyName companyCity");
+    
   if (!getCompanyVisit) {
     throw new apiError(404, "Company visit not found");
   }
