@@ -44,8 +44,15 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
                 );
             }
 
-            const foundCompanyPerson = await CompanyPerson.findOne({ company: companyId });
-            const email = foundCompanyPerson?.email || clientEmail;
+            let email;
+
+            if(!clientEmail){
+                const foundCompanyPerson = await CompanyPerson.findOne({ company: companyId });
+                email = foundCompanyPerson?.email;
+            }
+            else{
+                email = clientEmail;
+            }
 
             let downloadSection = "";
 
