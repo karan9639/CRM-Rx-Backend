@@ -35,16 +35,16 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
 
     await Promise.all(
         companyIds.map(async (companyId) => {
-            if (cloudinaryData) {
+            // if (cloudinaryData) {
                 await Company.findByIdAndUpdate(
                     companyId,
                     {
                         $addToSet: {
                             quotations: {
-                                url: cloudinaryData.secure_url || null,
-                                publicId: cloudinaryData.public_id || null,
-                                resourceType: cloudinaryData?.resource_type,
-                                format: cloudinaryData.format || null,
+                                url: cloudinaryData?.secure_url ?? null,
+                                publicId: cloudinaryData?.public_id ?? null,
+                                resourceType: cloudinaryData?.resource_type ?? null,
+                                format: cloudinaryData?.format ?? null,
                                 emailBody,
                                 emailSubject: subject,
                                 quotationSendBy: request.user._id,
@@ -53,7 +53,7 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
                     },
                     { new: true }
                 );
-            }
+            // }
 
             let emails = clientEmail;
 
