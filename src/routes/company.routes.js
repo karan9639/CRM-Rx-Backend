@@ -18,7 +18,7 @@ router.route("/create-company-profile").post(createCompanyProfile);
 router.route("/get-all-companies-profile").get(getAllCompaniesProfile);
 router.route("/update-company-profile/:companyId").patch(updateCompanyProfile);
 router.route("/search-company-profile").get(searchCompanyProfile);
-router.route("/send-quotation/:companyId").patch(upload.single("quotations"), sendQuotationToClient);
+router.route("/send-quotation").patch(upload.single("quotations"), sendQuotationToClient);
 
 // <------------------CompanyPerson--------------------------->
 router

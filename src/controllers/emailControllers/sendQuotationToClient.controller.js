@@ -5,9 +5,9 @@ import { sendMail } from "../../utils/sendEmail.js";
 import { apiError, apiResponse, asyncHandler } from "../allImports.js";
 
 const sendQuotationToClient = asyncHandler(async (request, response) => {
-    const {clientEmail, subject, emailBody} = request?.body;
+    const {clientEmail, subject, emailBody, companyIds} = request?.body;
     const localFilePath = request?.file?.path;
-    const {companyId} = request?.params;
+    // const {companyId} = request?.params;
 
     if(!localFilePath){
         throw new apiError(404, "File not found")
@@ -22,38 +22,42 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
     const {secure_url, public_id, resource_type, format} = cloudinaryResponse;
 
 
-    await Company.findByIdAndUpdate(
-    companyId,
-    {
-        $addToSet: {
-        quotations: {
-            url: secure_url,
-            publicId: public_id,
-            resourceType: resource_type,
-            format: format,
+    await Promise.all(companyIds.map(async (companyId) => {
+        await Company.findByIdAndUpdate(
+        companyId,
+        {
+            $addToSet: {
+            quotations: {
+                url: secure_url,
+                publicId: public_id,
+                resourceType: resource_type,
+                format: format,
+            },
+            },
         },
-        },
-    },
-    { new: true }
-    );
+        { new: true }
+        );
 
-    const downloadUrl = secure_url.replace(
-    "/raw/upload/",
-    `/raw/upload/fl_attachment:${request.file.originalname}.pdf/`
-    );
+        const downloadUrl = secure_url.replace(
+        "/raw/upload/",
+        `/raw/upload/fl_attachment:${request.file.originalname}.pdf/`
+        );
 
-    const foundCompanyPerson = await CompanyPerson.findOne({
-        company: companyId,
-    });
+        const foundCompanyPerson = await CompanyPerson.findOne({
+            company: companyId,
+        });
 
-    if(foundCompanyPerson?.email){
-        const email = foundCompanyPerson.email;
-        sendMail(email, subject, downloadUrl)
-    }
+        const email = foundCompanyPerson?.email || clientEmail;
 
-    else{
-        sendMail(clientEmail, subject, downloadUrl)  
-    }
+        const htmlBody = `
+            <p>${emailBody}</p>
+            <p>
+                <a href="${downloadUrl}" target="_blank">Download Quotation</a>
+            </p>
+        `;
+
+        sendMail(email, subject, htmlBody)
+    }))
 
     return response.status(200)
     .json(
