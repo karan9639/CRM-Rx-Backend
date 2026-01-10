@@ -41,10 +41,10 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
                     {
                         $addToSet: {
                             quotations: {
-                                url: cloudinaryData.secure_url,
-                                publicId: cloudinaryData.public_id,
-                                resourceType: cloudinaryData.resource_type,
-                                format: cloudinaryData.format,
+                                url: cloudinaryData.secure_url || null,
+                                publicId: cloudinaryData.public_id || null,
+                                resourceType: cloudinaryData?.resource_type,
+                                format: cloudinaryData.format || null,
                                 emailBody,
                                 emailSubject: subject,
                                 quotationSendBy: request.user._id,
