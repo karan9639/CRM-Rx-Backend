@@ -8,13 +8,12 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
     const {clientEmail, subject, emailBody} = request?.body;
     const localFilePath = request?.file?.path;
     const {companyId} = request?.params;
-    const mimetype = request.file.mimetype;
 
     if(!localFilePath){
         throw new apiError(404, "File not found")
     }
 
-    const cloudinaryResponse = await uploadOnCloudinary(localFilePath, mimetype);
+    const cloudinaryResponse = await uploadOnCloudinary(localFilePath);
 
     if (!cloudinaryResponse) {
         throw new apiError(400, "Unable to upload given file, please try again");
@@ -38,10 +37,10 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
     { new: true }
     );
 
-const downloadUrl = secure_url.replace(
-  "/raw/upload/",
-  `/raw/upload/fl_attachment:${request.file.originalname}.pdf/`
-);
+    const downloadUrl = secure_url.replace(
+    "/raw/upload/",
+    `/raw/upload/fl_attachment:${request.file.originalname}.pdf/`
+    );
 
     const foundCompanyPerson = await CompanyPerson.findOne({
         company: companyId,

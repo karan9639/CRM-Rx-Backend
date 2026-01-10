@@ -6,33 +6,22 @@ dotenv.config({
   path: "./.env",
 });
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
-
-const getResourceType = (mimetype) => {
-  if (mimetype?.startsWith("image/")) {
-    return "image";
-  }
-  return "raw"; // pdf, doc, docx, xls, etc
-};
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+  });
 
 
-const uploadOnCloudinary = async (localFilepath, mimetype) => {
-  try {
-    if (!localFilepath) return null;
-    const resourceType = getResourceType(mimetype);
-const response = await cloudinary.uploader.upload(localFilepath, {
-  resource_type: resourceType,
-  access_mode: "public",
-  use_filename: true,          // ✅ KEEP ORIGINAL NAME
-  unique_filename: true,      // ✅ KEEP EXTENSION (.pdf)
-});
+  const uploadOnCloudinary = async (localFilepath) => {
+    try {
+      if (!localFilepath) return null;
+  const response = await cloudinary.uploader.upload(localFilepath, {
+    use_filename: true,   
+    unique_filename: false,     
+  });
 
-
-    fs.unlinkSync(localFilepath); // safe here
+    fs.unlinkSync(localFilepath); 
     return response;
   } catch (error) {
     console.error("Cloudinary upload failed:", error.message);
@@ -42,7 +31,7 @@ const response = await cloudinary.uploader.upload(localFilepath, {
       fs.unlinkSync(localFilepath);
     }
 
-    throw error; // 🔥 DO NOT swallow
+    throw error; //DO NOT swallow
   }
 };
 
