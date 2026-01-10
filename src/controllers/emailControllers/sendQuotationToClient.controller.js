@@ -32,6 +32,8 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
                 publicId: public_id,
                 resourceType: resource_type,
                 format: format,
+                emailBody: emailBody,
+                emailSubject: subject,
             },
             },
         },

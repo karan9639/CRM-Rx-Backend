@@ -55,6 +55,14 @@ const companySchema = new Schema(
           type: Date,
           default: Date.now,
         },
+
+        emailBody: {
+          type: String,
+        },
+
+        emailSubject: {
+          type: String,
+        },
       }
     ],
 
