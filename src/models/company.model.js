@@ -63,6 +63,12 @@ const companySchema = new Schema(
         emailSubject: {
           type: String,
         },
+
+        quotationSendBy: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "User",
+          required: true,
+        }
       }
     ],
 
