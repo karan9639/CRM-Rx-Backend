@@ -53,7 +53,6 @@ const companySchema = new Schema(
         uploadedAt: {
           type: Date,
           default: Date.now,
-          default: null,
         },
 
         emailBody: {
