@@ -8,6 +8,10 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
     let { clientEmail, subject, emailBody, companyIds } = request.body;
     const localFilePath = request?.file?.path;
 
+    if (typeof companyIds === "string") {
+        companyIds = JSON.parse(companyIds);
+    }
+
     if (!Array.isArray(companyIds)) {
         companyIds = [companyIds];
     }
