@@ -6,20 +6,22 @@ dotenv.config({
   path: "./.env",
 });
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+  });
 
-const uploadOnCloudinary = async (localFilepath) => {
-  try {
-    if (!localFilepath) return null;
-    const response = await cloudinary.uploader.upload(localFilepath, {
-      resource_type: "auto",
-    });
 
-    fs.unlinkSync(localFilepath); // safe here
+  const uploadOnCloudinary = async (localFilepath) => {
+    try {
+      if (!localFilepath) return null;
+  const response = await cloudinary.uploader.upload(localFilepath, {
+    use_filename: true,   
+    unique_filename: false,     
+  });
+
+    fs.unlinkSync(localFilepath); 
     return response;
   } catch (error) {
     console.error("Cloudinary upload failed:", error.message);
@@ -29,7 +31,7 @@ const uploadOnCloudinary = async (localFilepath) => {
       fs.unlinkSync(localFilepath);
     }
 
-    throw error; // 🔥 DO NOT swallow
+    throw error; //DO NOT swallow
   }
 };
 
