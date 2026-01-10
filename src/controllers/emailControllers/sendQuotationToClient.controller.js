@@ -11,16 +11,23 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
     if (typeof companyIds === "string") {
         companyIds = JSON.parse(companyIds);
     }
-
     if (!Array.isArray(companyIds)) {
         companyIds = [companyIds];
+    }
+
+    if (clientEmail) {
+        if (typeof clientEmail === "string") {
+            clientEmail = JSON.parse(clientEmail);
+        }
+        if (!Array.isArray(clientEmail)) {
+            clientEmail = [clientEmail];
+        }
     }
 
     let cloudinaryData = null;
 
     if (localFilePath) {
         cloudinaryData = await uploadOnCloudinary(localFilePath);
-
         if (!cloudinaryData) {
             throw new apiError(400, "Unable to upload given file, please try again");
         }
@@ -48,15 +55,16 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
                 );
             }
 
-            let email;
+            let emails = clientEmail;
 
-            if(!clientEmail){
+            if (!emails || emails.length === 0) {
                 const foundCompanyPerson = await CompanyPerson.findOne({ company: companyId });
-                email = foundCompanyPerson?.email;
+                if (foundCompanyPerson?.email) {
+                    emails = [foundCompanyPerson.email];
+                }
             }
-            else{
-                email = clientEmail;
-            }
+
+            if (!emails || emails.length === 0) return;
 
             let downloadSection = "";
 
@@ -78,7 +86,11 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
                 ${downloadSection}
             `;
 
-            await sendMail(email, subject, htmlBody);
+            await Promise.all(
+                emails.map(email =>
+                    sendMail(email, subject, htmlBody)
+                )
+            );
         })
     );
 
