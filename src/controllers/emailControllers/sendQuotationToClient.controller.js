@@ -12,17 +12,15 @@ const sendQuotationToClient = asyncHandler(async (request, response) => {
         companyIds = [companyIds];
     }
 
-    if(!localFilePath){
-        throw new apiError(404, "File not found")
+    if(localFilePath){
+        const cloudinaryResponse = await uploadOnCloudinary(localFilePath);
+
+        if (!cloudinaryResponse) {
+            throw new apiError(400, "Unable to upload given file, please try again");
+        }
+
+        var {secure_url, public_id, resource_type, format} = cloudinaryResponse;
     }
-
-    const cloudinaryResponse = await uploadOnCloudinary(localFilePath);
-
-    if (!cloudinaryResponse) {
-        throw new apiError(400, "Unable to upload given file, please try again");
-    }
-
-    const {secure_url, public_id, resource_type, format} = cloudinaryResponse;
 
 
     await Promise.all(companyIds.map(async (companyId) => {

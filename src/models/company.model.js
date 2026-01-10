@@ -36,9 +36,11 @@ const companySchema = new Schema(
       {
         url: {
           type: String,
+          default: null,
         },
         publicId: {
           type: String,
+          default: null,
         },
         resourceType: {
           type: String,
@@ -46,10 +48,12 @@ const companySchema = new Schema(
         },
         format: {
           type: String,
+          default: null,
         },
         uploadedAt: {
           type: Date,
           default: Date.now,
+          default: null,
         },
 
         emailBody: {
