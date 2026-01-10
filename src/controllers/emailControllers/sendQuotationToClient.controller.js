@@ -5,9 +5,12 @@ import { sendMail } from "../../utils/sendEmail.js";
 import { apiError, apiResponse, asyncHandler } from "../allImports.js";
 
 const sendQuotationToClient = asyncHandler(async (request, response) => {
-    const {clientEmail, subject, emailBody, companyIds} = request?.body;
+    let {clientEmail, subject, emailBody, companyIds} = request?.body;
     const localFilePath = request?.file?.path;
     // const {companyId} = request?.params;
+    if (!Array.isArray(companyIds)) {
+        companyIds = [companyIds];
+    }
 
     if(!localFilePath){
         throw new apiError(404, "File not found")
