@@ -36,20 +36,16 @@ const companySchema = new Schema(
       {
         url: {
           type: String,
-          required: true,
         },
         publicId: {
           type: String,
-          required: true,
         },
         resourceType: {
           type: String,
           enum: ["image", "raw", "video"],
-          required: true,
         },
         format: {
-          type: String, // pdf, jpg, png
-          required: true,
+          type: String,
         },
         uploadedAt: {
           type: Date,
@@ -67,7 +63,6 @@ const companySchema = new Schema(
         quotationSendBy: {
           type: mongoose.Schema.Types.ObjectId,
           ref: "User",
-          required: true,
         }
       }
     ],
