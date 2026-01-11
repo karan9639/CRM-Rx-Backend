@@ -1,5 +1,6 @@
-import { User } from "../../models/user.model";
-import { asyncHandler, apiError } from "../../utils/";
+import { User } from "../../models/user.model.js";
+import { apiError, apiResponse, asyncHandler } from "../../utils/allImports.js"
+
 
 const getAllSalesTeam = asyncHandler(async (req, res) => {
   const queryParams = req.query;
@@ -19,7 +20,7 @@ const getAllSalesTeam = asyncHandler(async (req, res) => {
     };
   }
 
-  if(filter.isActive === "false"){
+  if (filter.isActive === "false") {
     filter.isActive = false;
   }
 
@@ -33,6 +34,9 @@ const getAllSalesTeam = asyncHandler(async (req, res) => {
     .limit(limit);
   const totalSalesMember = await User.countDocuments(filter);
 
+  if(totalSalesMember ===0 ){
+    throw new apiError(404, "No sales team found");
+  }
   return res.status(200).json(
     new apiResponse(
       200,

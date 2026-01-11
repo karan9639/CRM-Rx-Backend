@@ -20,15 +20,21 @@ app.use(urlencoded({ extended: true, limit: "20kb" }));
 app.use(cookieParser());
 app.use(express.static("public"));
 
-//importing Routes
+//importing salesRoutes
 import userRoute from "./salesRoutes/user.routes.js";
 import companyRoute from "./salesRoutes/company.routes.js";
-import visitRoute from './salesRoutes/visit.routes.js'
-import dashboardRoute from './salesRoutes/dashboard.routes.js'
+import visitRoute from "./salesRoutes/visit.routes.js";
+import dashboardRoute from "./salesRoutes/dashboard.routes.js";
 
+// importing adminRoutes
+import salesTeamRoute from "./adminRoutes/salesTeam.routes.js";
+
+// salesRoutes
 app.use("/api/v1/user", userRoute);
 app.use("/api/v1/user/company", companyRoute);
-app.use('/api/v1/user/company/visit', visitRoute);
-app.use('/api/v1/user/dashboard', dashboardRoute);
+app.use("/api/v1/user/company/visit", visitRoute);
+app.use("/api/v1/user/dashboard", dashboardRoute);
 
+// adminRoutes
+app.use("/api/v1/user", salesTeamRoute);
 export { app };
