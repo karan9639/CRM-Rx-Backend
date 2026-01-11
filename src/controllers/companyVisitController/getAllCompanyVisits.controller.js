@@ -23,8 +23,6 @@ const getAllCompanyVisits = asyncHandler(async (req, res) => {
   if (meetingType) matchStage.meetingType = meetingType;
   if (outcome) matchStage.outcome = outcome;
 
-  console.log("🔍 Visit match:", matchStage);
-
   const pipeline = [
     { $match: matchStage },
 

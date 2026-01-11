@@ -43,3 +43,4 @@ router.route("/forgot-password").patch(forgotPassword);
 // delete
 router.route('/remove-avatar-permanently').delete(removeAvatarPermanently);
 export default router;
+  
