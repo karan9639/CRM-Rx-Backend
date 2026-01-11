@@ -19,11 +19,18 @@ const getAllSalesTeam = asyncHandler(async (req, res) => {
     };
   }
 
+  if(filter.isActive === "false"){
+    filter.isActive = false;
+  }
+
   const page = Number(queryParams.page) || 1;
   const limit = Number(queryParams.limit) || 10;
   const skip = (page - 1) * limit;
 
-  const getAllSalesTeam = await User.find(filter).skip(skip).limit(limit);
+  const getAllSalesTeam = await User.find(filter)
+    .sort({ createdAt: -1 })
+    .skip(skip)
+    .limit(limit);
   const totalSalesMember = await User.countDocuments(filter);
 
   return res.status(200).json(
