@@ -28,6 +28,7 @@ import dashboardRoute from "./salesRoutes/dashboard.routes.js";
 
 // importing adminRoutes
 import salesTeamRoute from "./adminRoutes/salesTeam.routes.js";
+import  companyPageRoute  from "./adminRoutes/companyPage.routes.js";
 
 // salesRoutes
 app.use("/api/v1/user", userRoute);
@@ -37,4 +38,5 @@ app.use("/api/v1/user/dashboard", dashboardRoute);
 
 // adminRoutes
 app.use("/api/v1/user", salesTeamRoute);
+app.use("/api/v1/user", companyPageRoute);
 export { app };
