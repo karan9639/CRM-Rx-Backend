@@ -1,18 +1,18 @@
 import { Router } from "express";
-import { registerUser } from "../salesControllers/userControllers/registerUser.controller.js";
-import { loginUser } from "../salesControllers/userControllers/loginUser.controller.js";
-import { logoutUser } from "../salesControllers/userControllers/logoutUser.controller.js";
-import { authentication } from "../middlewares/auth.middleware.js";
-import { refreshAccessToken } from "../salesControllers/userControllers/refreshAccessToken.controller.js";
+import { registerUser } from "../../salesControllers/userControllers/registerUser.controller.js";
+import { loginUser } from "../../salesControllers/userControllers/loginUser.controller.js";
+import { logoutUser } from "../../salesControllers/userControllers/logoutUser.controller.js";
+import { authentication } from "../../middlewares/auth.middleware.js";
+import { refreshAccessToken } from "../../salesControllers/userControllers/refreshAccessToken.controller.js";
 import {
   avatarUpdate,
   profileUpdate,
   removeAvatarPermanently,
-} from "../salesControllers/userControllers/profileUpdate.controller.js";
-import { upload } from "../utils/multer.js";
-import { getSingleUser } from "../salesControllers/userControllers/getSingleUser.controller.js";
-import { getSalesTeam } from "../salesControllers/userControllers/getSalesTeam.controller.js";
-import { forgotPassword } from "../salesControllers/userControllers/forgotPassword.controller.js";
+} from "../../salesControllers/userControllers/profileUpdate.controller.js";
+import { upload } from "../../utils/multer.js";
+import { getSingleUser } from "../../salesControllers/userControllers/getSingleUser.controller.js";
+import { getSalesTeam } from "../../salesControllers/userControllers/getSalesTeam.controller.js";
+import { forgotPassword } from "../../salesControllers/userControllers/forgotPassword.controller.js";
 const router = Router();
 
 //Unauthorised Routes

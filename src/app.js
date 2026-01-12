@@ -21,10 +21,10 @@ app.use(cookieParser());
 app.use(express.static("public"));
 
 //importing salesRoutes
-import userRoute from "./salesRoutes/user.routes.js";
-import companyRoute from "./salesRoutes/company.routes.js";
-import visitRoute from "./salesRoutes/visit.routes.js";
-import dashboardRoute from "./salesRoutes/dashboard.routes.js";
+import userRoute from "./routes/salesRoutes/user.routes.js";
+import companyRoute from "./routes/salesRoutes/company.routes.js";
+import visitRoute from "./routes/salesRoutes/visit.routes.js";
+import dashboardRoute from "./routes/salesRoutes/dashboard.routes.js";
 
 // importing adminRoutes
 import salesTeamRoute from "./adminRoutes/salesTeam.routes.js";
