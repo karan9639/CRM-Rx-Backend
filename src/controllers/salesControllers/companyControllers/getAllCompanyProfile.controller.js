@@ -28,6 +28,20 @@ const getAllCompaniesProfile = asyncHandler(async (req, res) => {
     };
   }
 
+  if (queryParams.companyState) {
+    filter.companyState = {
+      $regex: queryParams.companyState,
+      $options: "i",
+    };
+  }
+
+  if (queryParams.companyPincode) {
+    filter.companyPincode = {
+      $regex: queryParams.companyPincode,
+      $options: "i",
+    };
+  }
+
   if (queryParams.companyCity) {
     filter.companyCity = {
       $regex: queryParams.companyCity,
