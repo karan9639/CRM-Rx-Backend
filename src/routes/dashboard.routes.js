@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { todaysSchedule } from "../controllers/Dashboard/TodaysSchedule.dashboard.controller.js";
+import { todaysSchedule } from "../controllers/salesControllers/Dashboard/TodaysSchedule.dashboard.controller.js";
 import { authentication } from "../middlewares/auth.middleware.js";
 const router = Router();
 

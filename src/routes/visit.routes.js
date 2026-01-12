@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { createVisitDetails } from "../controllers/companyVisitController/createVisitDetails.controller.js";
-import { updateVisitedetail } from "../controllers/companyVisitController/updateVIsitdetail.controller.js";
-import { getCompanyVisit } from "../controllers/companyVisitController/getCompanyVisit.controller.js";
+import { createVisitDetails } from "../controllers/salesControllers/companyVisitController/createVisitDetails.controller.js";
+import { updateVisitedetail } from "../controllers/salesControllers/companyVisitController/updateVIsitdetail.controller.js";
+import { getCompanyVisit } from "../controllers/salesControllers/companyVisitController/getCompanyVisit.controller.js";
 import { authentication } from "../middlewares/auth.middleware.js";
-import { getAllCompanyVisits } from "../controllers/companyVisitController/getAllCompanyVisits.controller.js";
+import { getAllCompanyVisits } from "../controllers/salesControllers/companyVisitController/getAllCompanyVisits.controller.js";
 const router = Router();
 
 router.use(authentication);

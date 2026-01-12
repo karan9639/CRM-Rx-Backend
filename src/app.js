@@ -27,8 +27,8 @@ import visitRoute from "./routes/salesRoutes/visit.routes.js";
 import dashboardRoute from "./routes/salesRoutes/dashboard.routes.js";
 
 // importing adminRoutes
-import salesTeamRoute from "./adminRoutes/salesTeam.routes.js";
-import  companyPageRoute  from "./adminRoutes/companyPage.routes.js";
+import salesTeamRoute from "./routes/adminRoutes/salesTeam.routes.js";
+import  companyPageRoute  from "./routes/adminRoutes/companyPage.routes.js";
 
 // salesRoutes
 app.use("/api/v1/user", userRoute);
