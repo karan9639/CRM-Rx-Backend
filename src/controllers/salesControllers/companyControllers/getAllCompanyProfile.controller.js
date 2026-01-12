@@ -1,4 +1,3 @@
-// import { Company } from "../../../models/company.model.js";
 import { asyncHandler, apiResponse, Company } from "../allImports.js";
 
 const getAllCompaniesProfile = asyncHandler(async (req, res) => {
@@ -9,8 +8,6 @@ const getAllCompaniesProfile = asyncHandler(async (req, res) => {
     "companyCity",
     "companyState",
     "companyPincode",
-    "status",
-    "outcome",
   ];
 
   const page = Number(queryParams.page) || 1;
@@ -38,7 +35,6 @@ const getAllCompaniesProfile = asyncHandler(async (req, res) => {
     };
   }
 
-  filter.role = "sales";
   const result = await Company.find(filter)
     .skip(skip)
     .limit(limit)
