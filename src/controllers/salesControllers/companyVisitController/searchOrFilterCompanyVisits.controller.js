@@ -35,8 +35,15 @@ const searchOrFilterCompanyVisits = asyncHandler(async (req, res) => {
         filter.company = company;
     }
 
-    const filteredCompanyVisits = await CompanyVisit.find(filter).sort({createdAt: -1}).skip(skip).limit(limit);
+    const filteredCompanyVisits = await CompanyVisit.find(filter)
+    .populate("salesPerson", "fullname email phone image")
+    .populate("company", "companyName companyCity companyState companyPincode")
+    .sort({createdAt: -1})
+    .skip(skip)
+    .limit(limit);
+
     const totalFilteredCompanyVisits = await CompanyVisit.countDocuments(filter);
+    
     return res.status(200)
     .json(
         new apiResponse(200, {
