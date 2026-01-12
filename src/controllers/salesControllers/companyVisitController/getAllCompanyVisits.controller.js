@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { apiResponse, asyncHandler, CompanyVisit } from "../allImports.js";
 
 const getAllCompanyVisits = asyncHandler(async (req, res) => {
@@ -6,6 +7,12 @@ const getAllCompanyVisits = asyncHandler(async (req, res) => {
     const skip = (page - 1) * limit;
 
     const companyVisits = await CompanyVisit.aggregate([
+        {
+            $match: {
+                salesPerson: new mongoose.Types.ObjectId(req.user._id) 
+            }
+        },
+
         {
             $lookup: {
                 from: "users",
@@ -61,10 +68,10 @@ const getAllCompanyVisits = asyncHandler(async (req, res) => {
     ]);
 
     const totalVisits = companyVisits.length;
-
+console.log(totalVisits)
     return res.status(200)
     .json(
-        new apiResponse(200, {page, totalPages: Math.ceil(totalVisits/limit), companyVisits}, "Company visits fetched successfully")
+        new apiResponse(200, {page, totalCompanyVisits: totalVisits, totalPages: Math.ceil(totalVisits/limit), companyVisits}, "Company visits fetched successfully")
     )
 });
 
