@@ -9,7 +9,13 @@ const getAllCompanyVisits = asyncHandler(async (req, res) => {
     const companyVisits = await CompanyVisit.aggregate([
         {
             $match: {
-                salesPerson: new mongoose.Types.ObjectId(req.user._id) 
+                salesPerson: req.user._id 
+            }
+        },
+
+        {
+            $sort: {
+                createdAt: -1
             }
         },
 
@@ -59,16 +65,12 @@ const getAllCompanyVisits = asyncHandler(async (req, res) => {
             $limit: limit,
         },
 
-        {
-            $sort: {
-                createdAt: -1
-            }
-        }
-
     ]);
 
-    const totalVisits = companyVisits.length;
-console.log(totalVisits)
+    const totalVisits = await CompanyVisit.countDocuments({
+        salesPerson: req.user._id
+    });
+
     return res.status(200)
     .json(
         new apiResponse(200, {page, totalCompanyVisits: totalVisits, totalPages: Math.ceil(totalVisits/limit), companyVisits}, "Company visits fetched successfully")
