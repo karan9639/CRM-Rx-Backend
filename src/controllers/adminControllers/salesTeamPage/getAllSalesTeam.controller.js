@@ -1,5 +1,5 @@
-import { User } from "../../../models/user.model.js";
-import { apiError, apiResponse, asyncHandler } from "../../../controllers/salesControllers/allImports.js"
+// import { User } from "../../../models/user.model.js";
+import { apiError, apiResponse, asyncHandler, User } from "../../../controllers/salesControllers/allImports.js"
 
 
 const getAllSalesTeam = asyncHandler(async (req, res) => {

@@ -1,5 +1,5 @@
-import { Company } from "../../../models/company.model.js";
-import { asyncHandler, apiResponse } from "../allImports.js";
+// import { Company } from "../../../models/company.model.js";
+import { asyncHandler, apiResponse, Company } from "../allImports.js";
 
 const getAllCompaniesProfile = asyncHandler(async (req, res) => {
   const queryParams = req.query;

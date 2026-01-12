@@ -1,5 +1,5 @@
-import { CompanyVisit } from "../../../models/companyVisit.model.js";
-import { apiError, apiResponse, asyncHandler } from "../allImports.js";
+// import { CompanyVisit } from "../../../models/companyVisit.model.js";
+import { apiResponse, asyncHandler, CompanyVisit } from "../allImports.js";
 
 const todaysSchedule = asyncHandler(async (req, res) => {
   const today = new Date();

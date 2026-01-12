@@ -1,6 +1,6 @@
 import { isValidObjectId } from "mongoose";
-import { CompanyPerson } from "../../../models/companyPerson.model.js";
-import { asyncHandler, apiResponse, apiError } from "../allImports.js";
+// import { CompanyPerson } from "../../../models/companyPerson.model.js";
+import { asyncHandler, apiResponse, apiError, CompanyPerson } from "../allImports.js";
 
 const getAllCompanyPersonProfile = asyncHandler(async (req, res) => {
   const { companyId } = req.params;

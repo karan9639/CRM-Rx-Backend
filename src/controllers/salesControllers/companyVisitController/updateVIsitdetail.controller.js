@@ -1,5 +1,5 @@
-import { CompanyVisit } from "../../../models/companyVisit.model.js";
-import { apiError, apiResponse, asyncHandler } from "../allImports.js";
+// import { CompanyVisit } from "../../../models/companyVisit.model.js";
+import { apiError, apiResponse, asyncHandler, CompanyVisit } from "../allImports.js";
 
 const updateVisitedetail = asyncHandler(async (req, res) => {
   const { companyVisitId } = req.params;

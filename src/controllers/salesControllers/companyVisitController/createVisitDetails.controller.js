@@ -1,6 +1,6 @@
 import { isValidObjectId } from "mongoose";
-import { apiError, apiResponse, asyncHandler, CompanyVisitFollowUp } from "../allImports.js";
-import { CompanyVisit } from "../../../models/companyVisit.model.js";
+import { apiError, apiResponse, asyncHandler, CompanyVisitFollowUp, CompanyVisit } from "../allImports.js";
+// import { CompanyVisit } from "../../../models/companyVisit.model.js";
 
 const createVisitDetails = asyncHandler(async (req, res) => {
   let {

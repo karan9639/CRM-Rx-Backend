@@ -1,8 +1,8 @@
-import { Company } from "../../../models/company.model.js";
-import { CompanyPerson } from "../../../models/companyPerson.model.js";
+// import { Company } from "../../../models/company.model.js";
+// import { CompanyPerson } from "../../../models/companyPerson.model.js";
 import { uploadOnCloudinary } from "../../../utils/cloudinary.js";
 import { sendMail } from "../../../utils/sendEmail.js";
-import { apiError, apiResponse, asyncHandler } from "../allImports.js";
+import { apiError, apiResponse, asyncHandler, CompanyPerson, Company } from "../allImports.js";
 
 const sendQuotationToClient = asyncHandler(async (request, response) => {
     let { clientEmail, subject, emailBody, companyIds } = request.body;
