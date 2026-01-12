@@ -56,10 +56,11 @@ const getAllCompaniesProfile = asyncHandler(async (req, res) => {
   const totalCompany = await Company.countDocuments(filter);
 
   return res.status(200).json(
-    new apiResponse(200, result.length === 0 ? [] : result, {
+    new apiResponse(200, {
       page,
-      limit,
+      // limit,
       totalCompany,
+      result,
     })
   );
 });
