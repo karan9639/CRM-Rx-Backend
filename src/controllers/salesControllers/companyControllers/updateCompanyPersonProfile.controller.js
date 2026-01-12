@@ -1,5 +1,5 @@
 import { isValidObjectId } from "mongoose";
-import { CompanyPerson } from "../../models/companyPerson.model.js";
+import { CompanyPerson } from "../../../models/companyPerson.model.js";
 import { apiError, apiResponse, asyncHandler } from "../allImports.js";
 
 const updateCompanyPersonProfile = asyncHandler(async (req, res) => {

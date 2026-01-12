@@ -3,7 +3,7 @@ import { apiError, apiResponse, asyncHandler, User } from "../allImports.js";
 import {
   uploadOnCloudinary,
   deleteFromCloudinary,
-} from "../../utils/cloudinary.js";
+} from "../../../utils/cloudinary.js";
 
 // <----------------avatarUpdate--------------------->
 

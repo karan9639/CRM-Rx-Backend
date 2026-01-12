@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { CompanyVisit } from "../../models/companyVisit.model.js";
+import { CompanyVisit } from "../../../models/companyVisit.model.js";
 import { apiResponse, asyncHandler } from "../allImports.js";
 
 const getAllCompanyVisits = asyncHandler(async (req, res) => {

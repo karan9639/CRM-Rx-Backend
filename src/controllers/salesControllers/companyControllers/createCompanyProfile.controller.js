@@ -1,5 +1,5 @@
 import { apiError, apiResponse, asyncHandler } from "../allImports.js";
-import { Company } from "../../models/company.model.js";
+import { Company } from "../../../models/company.model.js";
 
 const createCompanyProfile = asyncHandler(async (req, res) => {
   const {

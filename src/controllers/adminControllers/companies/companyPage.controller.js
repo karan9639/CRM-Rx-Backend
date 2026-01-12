@@ -1,5 +1,5 @@
-import { Company } from "../../models/company.model.js";
-import { apiError, apiResponse, asyncHandler } from "../../utils/allImports.js";
+import { Company } from "../../../models/company.model.js";
+import { apiError, apiResponse, asyncHandler } from "../../../controllers/salesControllers/allImports.js";
 
 const companyPage = asyncHandler(async (req, res) => {
   const queryParams = req.query;

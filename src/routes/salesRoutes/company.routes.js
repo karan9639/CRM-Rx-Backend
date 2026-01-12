@@ -1,12 +1,12 @@
 import { Router } from "express";
 import { authentication } from "../../middlewares/auth.middleware.js";
-import { createCompanyProfile } from "../../salesControllers/companyControllers/createCompanyProfile.controller.js";
-import { createCompanyPersonProfile } from "../../salesControllers/companyControllers/createCompanyPersonProfile.controller.js";
-import { getAllCompaniesProfile } from "../../salesControllers/companyControllers/getAllCompanyProfile.controller.js";
-import { getAllCompanyPersonProfile } from "../../salesControllers/companyControllers/getAllCompanyPersonProfile.controller.js";
-import { updateCompanyProfile } from "../../salesControllers/companyVisitController/updateCompanyProfile.controller.js";
-import { updateCompanyPersonProfile } from "../../salesControllers/companyControllers/updateCompanyPersonProfile.controller.js";
-import { sendQuotationToClient } from "../../salesControllers/emailControllers/sendQuotationToClient.controller.js";
+import { createCompanyProfile } from "../../controllers/salesControllers/companyControllers/createCompanyProfile.controller.js";
+import { createCompanyPersonProfile } from "../../controllers/salesControllers/companyControllers/createCompanyPersonProfile.controller.js";
+import { getAllCompaniesProfile } from "../../controllers/salesControllers/companyControllers/getAllCompanyProfile.controller.js";
+import { getAllCompanyPersonProfile } from "../../controllers/salesControllers/companyControllers/getAllCompanyPersonProfile.controller.js";
+import { updateCompanyProfile } from "../../controllers/salesControllers/companyVisitController/updateCompanyProfile.controller.js";
+import { updateCompanyPersonProfile } from "../../controllers/salesControllers/companyControllers/updateCompanyPersonProfile.controller.js";
+import { sendQuotationToClient } from "../../controllers/salesControllers/emailControllers/sendQuotationToClient.controller.js";
 import { upload } from "../../utils/multer.js";
 const router = Router();
 
