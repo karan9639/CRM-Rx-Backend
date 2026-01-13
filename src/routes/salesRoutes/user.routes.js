@@ -13,6 +13,7 @@ import { upload } from "../../utils/multer.js";
 import { getSingleUser } from "../../controllers/salesControllers/userControllers/getSingleUser.controller.js";
 import { getSalesTeam } from "../../controllers/salesControllers/userControllers/getSalesTeam.controller.js";
 import { forgotPassword } from "../../controllers/salesControllers/userControllers/forgotPassword.controller.js";
+import { getQuotationsOfSalesPerson } from "../../controllers/salesControllers/quotationControllers/getQuotationsOfSalesPerson.controller.js";
 const router = Router();
 
 //Unauthorised Routes
@@ -30,6 +31,7 @@ router.route("/logout").post(logoutUser);
 //GET
 router.route("/get-salesteam").get(getSalesTeam);
 router.route("/get-single-user/:userId").get(getSingleUser);
+router.route("/get-sales-person-quotations").get(getQuotationsOfSalesPerson);
 
 //PUT
 router.route("/profile-update").put(profileUpdate);
