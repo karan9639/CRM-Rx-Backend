@@ -6,7 +6,7 @@ import { getAllCompaniesProfile } from "../../controllers/salesControllers/compa
 import { getAllCompanyPersonProfile } from "../../controllers/salesControllers/companyControllers/getAllCompanyPersonProfile.controller.js";
 import { updateCompanyProfile } from "../../controllers/salesControllers/companyVisitController/updateCompanyProfile.controller.js";
 import { updateCompanyPersonProfile } from "../../controllers/salesControllers/companyControllers/updateCompanyPersonProfile.controller.js";
-import { sendQuotationToClient } from "../../controllers/salesControllers/emailControllers/sendQuotationToClient.controller.js";
+import { sendQuotationToClient } from "../../controllers/salesControllers/quotationControllers/sendQuotationToClient.controller.js";
 import { upload } from "../../utils/multer.js";
 const router = Router();
 
