@@ -7,8 +7,8 @@ const getSpecificCompanysAllVisits = asyncHandler(async (request, response) => {
 
     const {companyId} = request?.params;
 
-    const limit = parseInt(req.query.limit) || 10;
-    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(request.query.limit) || 10;
+    const page = parseInt(request.query.page) || 1;
     const skip = (page - 1) * limit;
 
     const companyVisits = await CompanyVisit.aggregate([
@@ -76,7 +76,7 @@ const getSpecificCompanysAllVisits = asyncHandler(async (request, response) => {
         company: companyId
     });
 
-    return res.status(200)
+    return response.status(200)
     .json(
         new apiResponse(200, {page, totalCompanyVisits: totalVisits, totalPages: Math.ceil(totalVisits/limit), companyVisits}, "Company visits fetched successfully")
     )
