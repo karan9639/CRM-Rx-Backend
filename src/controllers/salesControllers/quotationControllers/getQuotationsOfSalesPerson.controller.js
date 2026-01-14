@@ -6,12 +6,36 @@ const getQuotationsOfSalesPerson = asyncHandler(async (request, response) => {
     const limit = parseInt(request.query.limit) || 10;
     const skip = (page - 1) * limit;
 
-    const quotations = await Company.find({
-        "quotations.quotationSendBy": request.user._id,
-    }).sort({createdAt: -1})
-    .select("-companyCreatedBy")
-    .skip(skip)
-    .limit(limit);
+    const quotations = await Company.aggregate([
+    {
+        $match: {
+        "quotations.quotationSendBy": request.user._id
+        }
+    },
+    {
+        $project: {
+            companyName: 1,
+            companyAddressLine1: 1,
+            companyCity: 1,
+            companyState: 1,
+            companyPincode: 1,
+            createdAt: 1,
+            updatedAt: 1,
+            quotations: {
+                $filter: {
+                    input: "$quotations",
+                    as: "q",
+                    cond: {
+                        $eq: ["$$q.quotationSendBy", request.user._id]
+                    }
+                }
+            }
+        }
+    },
+    { $sort: { createdAt: -1 } },
+    { $skip: skip },
+    { $limit: limit }
+    ]);
 
     const totalQuotations = await Company.countDocuments({"quotations.quotationSendBy": request.user._id});
 
