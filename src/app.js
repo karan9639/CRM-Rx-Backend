@@ -44,5 +44,5 @@ app.use("/api/v1/user", companyPageRoute);
 app.use("/api/v1/user", companyVisiPageRoute);
 
 //commonRoutes
-app.use("api/v1/common", commonRoute);
+app.use("/api/v1/common", commonRoute);
 export { app };
