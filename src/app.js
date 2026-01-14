@@ -29,6 +29,8 @@ import dashboardRoute from "./routes/salesRoutes/dashboard.routes.js";
 // importing adminRoutes
 import salesTeamRoute from "./routes/adminRoutes/salesTeam.routes.js";
 import  companyPageRoute  from "./routes/adminRoutes/companyPage.routes.js";
+import companyVisiPageRoute from "./routes/adminRoutes/companyVisitPage.routes.js"
+import commonRoute from "./routes/commonRoutes/common.routes.js";
 
 // salesRoutes
 app.use("/api/v1/user", userRoute);
@@ -39,4 +41,8 @@ app.use("/api/v1/user/dashboard", dashboardRoute);
 // adminRoutes
 app.use("/api/v1/user", salesTeamRoute);
 app.use("/api/v1/user", companyPageRoute);
+app.use("/api/v1/user", companyVisiPageRoute);
+
+//commonRoutes
+app.use("api/v1/common", commonRoute);
 export { app };
