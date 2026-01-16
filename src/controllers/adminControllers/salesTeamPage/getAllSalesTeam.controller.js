@@ -20,6 +20,13 @@ const getAllSalesTeam = asyncHandler(async (req, res) => {
     };
   }
 
+  if (queryParams.phone) {
+    filter.phone = {
+      $regex: queryParams.phone,
+      $options: "i",
+    };
+  }
+
   if (filter.isActive === "false") {
     filter.isActive = false;
   }

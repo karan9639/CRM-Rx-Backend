@@ -6,8 +6,8 @@ import { searchSalesPerson } from "../../controllers/adminControllers/salesTeamP
 const router = Router();
 
 router.use(authentication);
-router.route("get-all-sales-team").get(getAllSalesTeam);
-router.route("admin/get-salesperson-visit-history/:salesPersonId").get(salesPersonVisitHistory);
-router.route("admin/search-sales-person").get(searchSalesPerson);
+router.route("/get-all-sales-team").get(getAllSalesTeam);
+router.route("/admin/get-salesperson-visit-history/:salesPersonId").get(salesPersonVisitHistory);
+router.route("/admin/search-sales-person").get(searchSalesPerson);
 
 export default router;
