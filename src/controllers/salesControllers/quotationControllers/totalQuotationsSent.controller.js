@@ -85,7 +85,7 @@ const totalQuotationsSent = asyncHandler(async (request, response) => {
 
     return response.status(200)
     .json(
-        new apiResponse(200, {page, totalPages: Math.ceil(totalQuotations/limit), allQuotations}, "Fetched")
+        new apiResponse(200, {page, totalQuotations, totalPages: Math.ceil(totalQuotations/limit), allQuotations}, "Fetched")
     )
 });
 
