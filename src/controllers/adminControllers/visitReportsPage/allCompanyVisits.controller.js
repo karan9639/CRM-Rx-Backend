@@ -60,9 +60,7 @@ const allCompanyVisits = asyncHandler(async (req, res) => {
 
     ]);
 
-    const totalVisits = await CompanyVisit.countDocuments({
-        salesPerson: req.user._id
-    });
+    const totalVisits = await CompanyVisit.countDocuments({});
 
     return res.status(200)
     .json(
