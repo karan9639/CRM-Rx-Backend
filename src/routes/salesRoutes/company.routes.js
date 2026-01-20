@@ -8,6 +8,7 @@ import { updateCompanyProfile } from "../../controllers/salesControllers/company
 import { updateCompanyPersonProfile } from "../../controllers/salesControllers/companyControllers/updateCompanyPersonProfile.controller.js";
 import { sendQuotationToClient } from "../../controllers/salesControllers/quotationControllers/sendQuotationToClient.controller.js";
 import { upload } from "../../utils/multer.js";
+import { deleteCompanyPerson } from "../../controllers/salesControllers/companyControllers/deleteCompanyPerson.controller.js";
 const router = Router();
 
 router.use(authentication);
@@ -28,5 +29,9 @@ router
 router
   .route("/update-company-person-profile/:companyPersonId")
   .patch(updateCompanyPersonProfile);
+
+router
+  .route("/delete-company-person/:companyPersonId")
+  .patch(deleteCompanyPerson);  
 
 export default router;
