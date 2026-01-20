@@ -8,9 +8,8 @@ const getAllCompanyPersonProfile = asyncHandler(async (req, res) => {
     throw new apiError(400, "Invalid Object Id");
   }
 
-  const allCompanyPersonProfile = await CompanyPerson.findOne({
-    _id: companyId,
-    role: "sales"
+  const allCompanyPersonProfile = await CompanyPerson.find({
+    company: companyId,
   });
 
   return res
@@ -18,7 +17,7 @@ const getAllCompanyPersonProfile = asyncHandler(async (req, res) => {
     .json(
       new apiResponse(200,
       allCompanyPersonProfile,
-      "all companies's person details fetched successfully"
+      "All companies's person details fetched successfully"
     ));
 });
 

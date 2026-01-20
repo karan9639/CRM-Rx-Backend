@@ -39,12 +39,13 @@ const companyVisitSchema = new mongoose.Schema(
 
     //VISIT DETAILS (Step 2)----------------------------------------------------------------------------------------------------
     //Contact-Person i.e. Client's Personal Details
-    contactPerson: {
-        name: { type: String, trim: true },
-        designation: { type: String, trim: true },
-        phone: { type: String, trim: true },
-        email: { type: String, trim: true, lowercase: true},
-    },
+    contactPerson: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "CompanyPerson",
+            required: false,
+        }
+    ],
 
     //Visit Details
     meetingType: {
