@@ -51,6 +51,30 @@ const allCompanyVisits = asyncHandler(async (req, res) => {
         },
 
         {
+            $lookup: {
+                from: "companypeople",
+                let: {contactPersonIds: "$contactPerson"},
+                pipeline: [
+                    {
+                        $match: {
+                            $expr: {$in: ["$_id", "$$contactPersonIds"]}
+                        }
+                    },
+
+                    {
+                        $project: {
+                            fullname: 1,
+                            role: 1,
+                            phone: 1,
+                            email: 1
+                        }
+                    }
+                ],
+                as: "contactPersons"
+            }
+        },
+
+        {
             $skip: skip,
         },
 
