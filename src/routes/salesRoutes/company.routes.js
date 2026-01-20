@@ -23,7 +23,7 @@ router
   .route("/create-company-person-profile/:companyId")
   .post(createCompanyPersonProfile);
 router
-  .route("/get-company-person-details/:companyId")
+  .route("/get-all-company-persons/:companyId")
   .get(getAllCompanyPersonProfile);
 router
   .route("/update-company-person-profile/:companyPersonId")
