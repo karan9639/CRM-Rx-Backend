@@ -10,7 +10,8 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
 
   const getCompanyVisit = await CompanyVisit.findById(companyVisitId)    
     .populate("salesPerson", "fullname phone image")
-    .populate("company", "companyName companyCity");
+    .populate("company", "companyName companyCity")
+    .populate("contactPerson", "fullname email phone role");
     
   if (!getCompanyVisit) {
     throw new apiError(404, "Company visit not found");
@@ -85,6 +86,30 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
           }
         ],
         as: "companyVisitFollowUps.company"
+      }
+    },
+    {
+      $lookup: {
+        from: "companypeople",
+        let: {contactPersonIds: "$companyVisitFollowUps.contactPerson"},
+        pipeline: [
+          {
+            $match: {
+              $expr: {$in: ["$_id", "$$contactPersonIds"]}
+            }
+          },
+
+          {
+            $project: {
+              _id: 1,
+              fullname: 1,
+              email: 1,
+              phone: 1,
+              role: 1,
+            }
+          }
+        ],
+        as: "companyVisitFollowUps.contactPersons"
       }
     },
 
