@@ -88,6 +88,14 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
         as: "companyVisitFollowUps.company"
       }
     },
+
+    {
+      $unwind: {
+        path: "$companyVisitFollowUps.company",
+        preserveNullAndEmptyArrays: true,
+      },
+    },
+
     {
       $lookup: {
         from: "companypeople",
@@ -111,13 +119,6 @@ const getCompanyVisit = asyncHandler(async (req, res) => {
         ],
         as: "companyVisitFollowUps.contactPersons"
       }
-    },
-
-    {
-      $unwind: {
-        path: "$companyVisitFollowUps.company",
-        preserveNullAndEmptyArrays: true,
-      },
     },
 
     {
