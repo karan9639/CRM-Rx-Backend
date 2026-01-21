@@ -9,7 +9,7 @@ const updateVisitedetail = asyncHandler(async (req, res) => {
     "referredthrough",
     "projectName",
     "department",
-    "productPitch",
+    "productPitched",
     "outcome",
     "clientFeedback",
     "competitorInformation",
@@ -17,9 +17,6 @@ const updateVisitedetail = asyncHandler(async (req, res) => {
     "nextFollowupDate",
     "additionalNotes",
     "status",
-    "longitude",
-    "latitude",
-    "accuracy",
   ];
 
   const updatedDetails = {};
@@ -36,8 +33,7 @@ const updateVisitedetail = asyncHandler(async (req, res) => {
     throw new apiError(400, "No valid fields provided for update");
   }
 
-  const result = await CompanyVisit.findOneAndUpdate(
-    { _id: companyVisitId, role: "sales" },
+  const result = await CompanyVisit.findByIdAndUpdate(companyVisitId,
     { $set: updatedDetails },
     { new: true, runValidators: true }
   );

@@ -135,15 +135,6 @@ companyVisitSchema.index({ "checkOut.location": "2dsphere" });
 companyVisitSchema.index({ salesPerson: 1 });
 companyVisitSchema.index({company: 1});
 companyVisitSchema.index({status: 1});
-companyVisitSchema.index(
-    { "contactPerson.phone": 1 },
-    { sparse: true }
-);
-
-companyVisitSchema.index(
-    { "contactPerson.email": 1 },
-    { sparse: true }
-);
 companyVisitSchema.index({meetingType: 1});
 companyVisitSchema.index({outcome: 1});
 companyVisitSchema.index({nextFollowupDate: 1});
