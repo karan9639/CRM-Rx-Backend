@@ -32,6 +32,6 @@ router
 
 router
   .route("/delete-company-person/:companyPersonId")
-  .patch(deleteCompanyPerson);  
+  .delete(deleteCompanyPerson);  
 
 export default router;
