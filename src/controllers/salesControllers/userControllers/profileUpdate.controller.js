@@ -82,8 +82,8 @@ const profileUpdate = asyncHandler(async (req, res) => {
   if (fullname !== undefined) user.fullname = fullname;
   if (location !== undefined) user.location = location;
   if (phone !== undefined) user.phone = phone;
-  if (phone !== undefined) user.email = email;
-  if (phone !== undefined) user.role = role;
+  if (email !== undefined) user.email = email;
+  if (role !== undefined) user.role = role;
 
   await user.save({validateBeforeSave: false});
   return res
