@@ -1,4 +1,4 @@
-import { isValidObjectId } from "mongoose";
+import mongoose, { isValidObjectId } from "mongoose";
 import { apiError, apiResponse, asyncHandler, User } from "../allImports.js";
 import {
   uploadOnCloudinary,
@@ -73,28 +73,55 @@ const removeAvatarPermanently = asyncHandler(async (req, res) => {
 // <---------------profileUpdate------------------------>
 
 const profileUpdate = asyncHandler(async (req, res) => {
-  const { fullname, location, phone, email, role } = req.body;
-  const user = await User.findById(req.user?._id);
-  if (!user) {
-    throw new apiError(404, "User doesn't exists");
+  const { fullname, location, phone, email, role, salesPersonId } = req.body;
+
+  const loggedInUser = await User.findById(req.user?._id);
+
+  if (!loggedInUser) {
+    throw new apiError(404, "User doesn't exist");
   }
 
-  if(role){
-    if(role === "sales"){
-      throw new apiError(400, "Only admin can change the role")
+  if (salesPersonId) {
+    if (!mongoose.isValidObjectId(salesPersonId)) {
+      throw new apiError(400, "Invalid sales person ID");
     }
+
+    if (loggedInUser.role !== "admin") {
+      throw new apiError(403, "Only admin can update salesperson profile");
+    }
+
+    const updatedSales = await User.findByIdAndUpdate(
+      salesPersonId,
+      { fullname, location, role, phone, email },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedSales) {
+      throw new apiError(404, "Salesperson not found");
+    }
+
+    return res.status(200).json(
+      new apiResponse(200, updatedSales, "Salesperson profile updated successfully")
+    );
   }
 
-  if (fullname !== undefined) user.fullname = fullname;
-  if (location !== undefined) user.location = location;
-  if (phone !== undefined) user.phone = phone;
-  if (email !== undefined) user.email = email;
-  if (role !== undefined) user.role = role;
+  if (fullname !== undefined) loggedInUser.fullname = fullname;
+  if (location !== undefined) loggedInUser.location = location;
+  if (phone !== undefined) loggedInUser.phone = phone;
+  if (email !== undefined) loggedInUser.email = email;
 
-  await user.save({validateBeforeSave: false});
-  return res
-    .status(200)
-    .json(new apiResponse(200, user, "Details Updated Successfully"));
+  if (role && loggedInUser.role !== "admin") {
+    throw new apiError(403, "Only admin can change role");
+  }
+
+  if (role) loggedInUser.role = role;
+
+  await loggedInUser.save({ validateBeforeSave: false });
+
+  return res.status(200).json(
+    new apiResponse(200, loggedInUser, "Profile updated successfully")
+  );
 });
+
 
 export { avatarUpdate, profileUpdate, removeAvatarPermanently };
