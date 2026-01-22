@@ -21,7 +21,7 @@ const getAllSalesTeam = asyncHandler(async (req, res) => {
   const limitNum = Math.min(Math.max(parseInt(limit, 10) || 10, 1), 100);
   const skip = (pageNum - 1) * limitNum;
 
-  const filter = { role: "sales" };
+  // const filter = { role: "sales" };
 
   if (isActive === "true") filter.isActive = true;
   if (isActive === "false") filter.isActive = false;
