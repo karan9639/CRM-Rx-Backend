@@ -73,7 +73,7 @@ const removeAvatarPermanently = asyncHandler(async (req, res) => {
 // <---------------profileUpdate------------------------>
 
 const profileUpdate = asyncHandler(async (req, res) => {
-  const { fullname, location, number } = req.body;
+  const { fullname, location, phone, email, role } = req.body;
   const user = await User.findById(req.user?._id);
   if (!user) {
     throw new apiError(404, "User doesn't exists");
@@ -81,9 +81,11 @@ const profileUpdate = asyncHandler(async (req, res) => {
 
   if (fullname !== undefined) user.fullname = fullname;
   if (location !== undefined) user.location = location;
-  if (number !== undefined) user.number = number;
+  if (phone !== undefined) user.phone = phone;
+  if (phone !== undefined) user.email = email;
+  if (phone !== undefined) user.role = role;
 
-  await user.save();
+  await user.save({validateBeforeSave: false});
   return res
     .status(200)
     .json(new apiResponse(200, user, "Details Updated Successfully"));
