@@ -17,14 +17,14 @@ const forgotPassword = asyncHandler(async (req, res) => {
   }
 
   foundUser.password = newPassword;
-  foundUser.save({validateBeforeSave: false});
+  await foundUser.save({validateBeforeSave: false});
 
   return res
     .status(200)
     .json(
       new apiResponse(
         200,
-        { result },
+        {},
         "Password reset Successfully"
       )
     );
