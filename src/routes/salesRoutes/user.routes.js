@@ -14,12 +14,15 @@ import { getSingleUser } from "../../controllers/salesControllers/userController
 import { getSalesTeam } from "../../controllers/salesControllers/userControllers/getSalesTeam.controller.js";
 import { forgotPassword } from "../../controllers/salesControllers/userControllers/forgotPassword.controller.js";
 import { getQuotationsOfSalesPerson } from "../../controllers/salesControllers/quotationControllers/getQuotationsOfSalesPerson.controller.js";
+import { verifyOTP } from "../../controllers/salesControllers/userControllers/verifyOTP.controller.js";
+import { sendOTP } from "../../controllers/salesControllers/userControllers/sendOTP.controller.js";
 const router = Router();
 
 //Unauthorised Routes
 router.route("/register").post(registerUser);
 router.route("/login").post(loginUser);
-
+router.route("/send-otp").post(sendOTP);
+router.route("/verify-otp").post(verifyOTP);
 //-----------------------------------------------Authorized Routes----------------------------------------------------------------
 
 //Authentication Middleware
