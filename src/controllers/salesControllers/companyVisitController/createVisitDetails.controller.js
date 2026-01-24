@@ -34,10 +34,10 @@ const createVisitDetails = asyncHandler(async (req, res) => {
   }
 
   if(outcome){
-    if(outcome === "Follow-up Needed"){
+    if(outcome === "Follow-up Needed" || outcome === "Interested"){
       status = "IN_PROGRESS"
     }
-    else if(outcome === "Not Interested" || outcome === "Deal Closed" || outcome === "Interested"){
+    else if(outcome === "Not Interested" || outcome === "Deal Closed"){
       status = "COMPLETED"
     }
 
