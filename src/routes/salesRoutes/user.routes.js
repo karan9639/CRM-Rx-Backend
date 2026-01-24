@@ -24,6 +24,7 @@ router.route("/login").post(loginUser);
 router.route("/send-otp").post(sendOTP);
 router.route("/verify-otp").post(verifyOTP);
 router.route("/forgot-password").patch(forgotPassword);
+router.route("/refresh-access-token").patch(refreshAccessToken);
 //-----------------------------------------------Authorized Routes----------------------------------------------------------------
 
 //Authentication Middleware
@@ -42,7 +43,6 @@ router.route("/profile-update").put(profileUpdate);
 
 //PATCH
 router.route("/avatar-update").patch(upload.single("image"), avatarUpdate);
-router.route("/refresh-access-token").patch(refreshAccessToken);
 
 
 // delete
