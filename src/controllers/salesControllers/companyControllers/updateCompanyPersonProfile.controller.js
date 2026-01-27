@@ -13,9 +13,10 @@ const updateCompanyPersonProfile = asyncHandler(async (req, res) => {
 
   for (const field of allowedFields) {
     const value = req.body?.[field];
-    if (value !== undefined) {
-      updatedFields[field] = typeof value === "string" ? value.trim() : value;
+    if (value === undefined || value.toString().trim() === "") {
+      throw new apiError(400, `${value} is required`);
     }
+    updatedFields[field] = typeof value === "string" ? value.trim() : value;
   }
   if (Object.keys(updatedFields).length === 0) {
     throw new apiError(400, "No valid fields provided for update");
