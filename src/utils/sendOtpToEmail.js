@@ -44,14 +44,13 @@ const emailBody = `
   </div>
 `;
 
-
-  await sendMail(email, subject, emailBody);
-
   await OTP.findOneAndUpdate(
     { email },
     { $push: { otp: generatedOTP }, createdAt: new Date() },
     { new: true, upsert: true }
   );
+
+  sendMail(email, subject, emailBody);
 
   return generatedOTP;
 };
