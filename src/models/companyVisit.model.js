@@ -80,7 +80,8 @@ const companyVisitSchema = new mongoose.Schema(
     //Visit Outcome
     outcome: {
         type: String,
-        enum: ["Interested", "Not Interested", "Follow-up Needed", "Deal Closed", "No Meeting"],
+        // enum: ["Interested", "Not Interested", "Follow-up Needed", "Deal Closed", "No Meeting"],
+        enum: ["Introduction", "Specification", "Quotation", "Negotiation", "Order/PO", "Payment", "Delivery", "Feedback", "Interested", "Not Interested", "Follow-up Needed", "Deal Closed", "No Meeting"],
         required: function () {
             return this.status === "COMPLETED";
         },
