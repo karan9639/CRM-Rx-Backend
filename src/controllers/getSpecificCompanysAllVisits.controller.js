@@ -63,6 +63,30 @@ const getSpecificCompanysAllVisits = asyncHandler(async (request, response) => {
         },
 
         {
+            $lookup: {
+                from: "companypeople",
+                let: {contactPersonIds: "$contactPerson"},
+                pipeline: [
+                    {
+                        $match: {
+                            $expr: {$in: ["$_id", "$$contactPersonIds"]}
+                        }
+                    },
+
+                    {
+                        $project: {
+                            fullname: 1,
+                            role: 1,
+                            email: 1,
+                            phone: 1,
+                        }
+                    }
+                ],
+                as: "contactPersons"
+            }
+        },
+
+        {
             $skip: skip,
         },
 
