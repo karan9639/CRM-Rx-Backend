@@ -10,18 +10,21 @@ const vendorSaleSchema = new Schema({
         type: String,
         enum: ["POP", "Frp Regular", "Frp Eco", "Bond", "Gypsum Plaster"],
         required: true,
+        index: true,
     },
 
     vendor: {
         type: Schema.Types.ObjectId,
         ref: "Vendor",
         required: true,
+        index: true,
     },
 
     vendorSaleCreatedBy: {
         type: Schema.Types.ObjectId,
         ref: "User",
         required: true,
+        index: true,
     },
 
 }, {timestamps: true});
