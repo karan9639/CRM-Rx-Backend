@@ -11,6 +11,7 @@ import { fetchVendorSales } from "../../controllers/vendorControllers/vendorSale
 import { viewVendorSale } from "../../controllers/vendorControllers/vendorSale/viewVendorSale.controller.js";
 import { deleteVendorSale } from "../../controllers/vendorControllers/vendorSale/deleteVendorSale.controller.js";
 import { getVendorsAllSales } from "../../controllers/vendorControllers/vendorSale/getVendorsAllSales.controller.js";
+import { getMyVendorSales } from "../../controllers/vendorControllers/vendorSale/getMyVendorSales.controller.js";
 
 const router = Router();
 
@@ -28,5 +29,6 @@ router.route("/fetch-vendor-sales").get(authentication, fetchVendorSales);
 router.route("view-vendor-sale/:vendorSaleId").get(authentication, viewVendorSale);
 router.route("/delete-vendor-sale/:vendorSaleId").get(authentication, deleteVendorSale);
 router.route("/fetch-sales-of-vendor/:vendorId").get(authentication, getVendorsAllSales);
+router.route("/my-vendor-sales").get(authentication, getMyVendorSales);
 
 export default router;
