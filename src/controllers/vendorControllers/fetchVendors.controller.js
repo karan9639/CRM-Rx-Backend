@@ -4,7 +4,7 @@ const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const fetchVendors = asyncHandler(async (request, response) => {
     const page = parseInt(request.query?.page) || 1;
-    const limit = parseInt(request.query?.limit) || 10;
+    const limit = parseInt(request.query?.limit);
     const skip = (page - 1) * limit;
 
     const filter = {};
