@@ -1,3 +1,4 @@
+import { pipeline } from "nodemailer/lib/xoauth2/index.js";
 import { apiResponse, asyncHandler, VendorSale } from "../../salesControllers/allImports.js";
 
 const fetchVendorSales = asyncHandler(async (request, response) => {
@@ -44,6 +45,30 @@ const fetchVendorSales = asyncHandler(async (request, response) => {
                 }
             }
         }] : []),
+
+        {
+            $lookup: {
+                from: "users",
+                let: {userId: "$vendorSaleCreatedBy"},
+                pipeline: [
+                    {
+                        $match: {
+                            $expr: {$eq: ["$_id", "$$userId"]}
+                        }
+                    },
+
+                    {
+                        $project: {
+                            fullname: 1,
+                            phone: 1,
+                            email: 1,
+                            image: 1
+                        }
+                    }
+                ],
+                as: "saleCreatedBy"
+            }
+        },
 
         {
             $sort: {createdAt: -1}
