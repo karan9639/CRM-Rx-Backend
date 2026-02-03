@@ -6,6 +6,7 @@ const vendorSchema = new Schema({
         type: String,
         trim: true,
         required: true,
+        lowercase: true,
     },
 
     vendorPhone: {
@@ -26,6 +27,7 @@ const vendorSchema = new Schema({
         type: String,
         trim: true,
         required: true,
+        lowercase: true,
     },
 
     vendorCompanyAddressLine: {
@@ -38,6 +40,7 @@ const vendorSchema = new Schema({
       type: String,
       required: true,
       trim: true,
+      lowercase: true,
     },
 
     vendorCompanyState: {
@@ -60,5 +63,8 @@ const vendorSchema = new Schema({
     },
 
 }, {timestamps: true});
+
+vendorSchema.index({ vendorCompanyName: 1 });
+vendorSchema.index({ vendorName: 1 });
 
 export const Vendor = mongoose.model("Vendor", vendorSchema);
