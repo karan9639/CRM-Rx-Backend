@@ -10,7 +10,7 @@ const viewVendorSale = asyncHandler(async (request, response) => {
 
     const vendorSale = await VendorSale.findById(vendorSaleId)
     .populate("vendor", "vendorName vendorPhone vendorCompanyName vendorCompanyAddressLine vendorCompanyCity vendorCompanyPincode vendorCompanyState")
-    .populate("vendorCreatedBy", "fullname phone email image");
+    .populate("vendorSaleCreatedBy", "fullname phone email image");
 
     return response.status(200)
     .json(
