@@ -20,67 +20,62 @@ const fetchVendorSales = asyncHandler(async (request, response) => {
     }
 
     const pipeline = [
-        {
-            $match: matchStage
-        },
+    { $match: matchStage },
 
-        {
-            $lookup: {
-                from: "vendors",
-                localField: "vendor",
-                foreignField: "_id",
-                as: "vendor"
-            }
-        },
+    {
+        $lookup: {
+        from: "vendors",
+        localField: "vendor",
+        foreignField: "_id",
+        as: "vendor"
+        }
+    },
 
-        {
-            $unwind: "$vendor"
-        },
+    { $unwind: "$vendor" },
 
-        ...(vendorName ? [{
+    ...(vendorName ? [{
+        $match: {
+        "vendor.vendorName": {
+            $regex: `^${escapeRegex(vendorName.toLowerCase())}`
+        }
+        }
+    }] : []),
+
+    {
+        $lookup: {
+        from: "users",
+        let: { userId: "$vendorSaleCreatedBy" },
+        pipeline: [
+            {
             $match: {
-                "vendor.VendorName": {
-                    $regex: `${escapeRegex(vendorName.toLowerCase())}`
-                }
+                $expr: { $eq: ["$_id", "$$userId"] }
             }
-        }] : []),
-
-        {
-            $lookup: {
-                from: "users",
-                let: {userId: "$vendorSaleCreatedBy"},
-                pipeline: [
-                    {
-                        $match: {
-                            $expr: {$eq: ["$_id", "$$userId"]}
-                        }
-                    },
-
-                    {
-                        $project: {
-                            fullname: 1,
-                            phone: 1,
-                            email: 1,
-                            image: 1
-                        }
-                    }
-                ],
-                as: "saleCreatedBy"
+            },
+            {
+            $project: {
+                fullname: 1,
+                phone: 1,
+                email: 1,
+                image: 1
             }
-        },
+            }
+        ],
+        as: "saleCreatedBy"
+        }
+    },
 
-        {
-            $sort: {createdAt: -1}
-        },
+    {
+        $unwind: {
+        path: "$saleCreatedBy",
+        preserveNullAndEmptyArrays: true
+        }
+    },
 
-        {
-            $skip: skip
-        },
+    { $sort: { createdAt: -1 } },
+    { $skip: skip },
+    { $limit: limit }
+    ];
 
-        {
-            $limit: limit
-        },
-    ]
 
     const vendorSales = await VendorSale.aggregate(pipeline);
 
