@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import { apiError, apiResponse, asyncHandler, VendorSale } from "../../salesControllers/allImports.js";
 
 const createVendorSale = asyncHandler(async (request, response) => {
-    const {projectName, product, vendor} = request.body;
+    const {projectName, product, vendor, potentialOrderValue, additionalNotes} = request.body;
 
     if(product === undefined || product === null || product.toString().trim() === ""){
         throw new apiError(400, "product is required")
@@ -21,6 +21,8 @@ const createVendorSale = asyncHandler(async (request, response) => {
         product,
         vendor,
         vendorSaleCreatedBy: request.user._id,
+        potentialOrderValue: potentialOrderValue || "0",
+        additionalNotes: additionalNotes || "",
     });
 
     return response.status(201)
