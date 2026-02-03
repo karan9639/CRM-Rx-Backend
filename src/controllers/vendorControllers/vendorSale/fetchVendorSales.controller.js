@@ -1,5 +1,7 @@
 import { apiResponse, asyncHandler, VendorSale } from "../../salesControllers/allImports.js";
 
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const fetchVendorSales = asyncHandler(async (request, response) => {
     const page = parseInt(request.query?.page) || 1;
     const limit = parseInt(request.query?.limit) || 10;
