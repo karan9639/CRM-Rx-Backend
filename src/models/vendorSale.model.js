@@ -20,6 +20,16 @@ const vendorSaleSchema = new Schema({
         index: true,
     },
 
+    potentialOrderValue: {
+        type: String,
+        default: "0",
+    },
+
+    additionalNotes: {
+        type: String,
+        trim: true,
+    },
+
     vendorSaleCreatedBy: {
         type: Schema.Types.ObjectId,
         ref: "User",
