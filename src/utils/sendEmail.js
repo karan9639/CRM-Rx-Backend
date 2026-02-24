@@ -1,45 +1,30 @@
-import nodemailer from "nodemailer";
+import SibApiV3Sdk from "sib-api-v3-sdk";
 import dotenv from "dotenv";
 dotenv.config();
 
-const defaultTransporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.SENDERS_EMAIL,
-        pass: process.env.EMAIL_APP_PASSWORD,
-    },
-});
+const client = SibApiV3Sdk.ApiClient.instance;
+client.authentications["api-key"].apiKey = process.env.BREVO_API_KEY;
 
-const supportTransporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.SUPPORT_SENDERS_EMAIL,
-        pass: process.env.SUPPORT_EMAIL_APP_PASSWORD,
-    },
-});
+const emailApi = new SibApiV3Sdk.TransactionalEmailsApi();
 
+const sendMail = async (to, subject, html) => {
+  try {
+    const response = await emailApi.sendTransacEmail({
+      sender: {
+        email: process.env.SENDERS_EMAIL,
+        name: process.env.SENDERS_NAME,
+      },
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+    });
 
-const sendMail = async (to, subject, body, options = { type: "default" }) => {
-    try {
-        const isSupport = options.type === "support";
-
-        const transporter = isSupport ? supportTransporter : defaultTransporter;
-        const from = isSupport
-            ? `"${process.env.SUPPORT_SENDERS_NAME}" <${process.env.SUPPORT_SENDERS_EMAIL}>`
-            : `"${process.env.SENDERS_NAME}" <${process.env.SENDERS_EMAIL}>`;
-
-        const info = await transporter.sendMail({
-            from,
-            to,
-            subject,
-            html: body,
-        });
-
-        return;
-    } catch (error) {
-        console.error("Error sending email:", error);
-    }
+    console.log("✅ Email sent via Brevo API:", response.messageId);
+    return response;
+  } catch (error) {
+    console.error("❌ Brevo API error:", error);
+    throw error;
+  }
 };
 
-
-export {sendMail}
+export { sendMail };
