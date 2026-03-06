@@ -10,7 +10,7 @@ const createCompanyPersonProfile = asyncHandler(async (req, res) => {
     throw new apiError(400, "Invalid company Id");
   }
   if (
-    [fullname, role, phone, email].some(
+    [fullname, role, phone].some(
       (inputField) =>
         inputField === undefined || inputField.toString().trim() === ""
     )
