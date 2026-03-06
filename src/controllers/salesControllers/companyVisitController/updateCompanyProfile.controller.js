@@ -13,7 +13,7 @@ const updateCompanyProfile = asyncHandler(async (req, res) => {
     "companyName",
     "companyAddressLine1",
     "companyCity",
-    "companyPincode",
+    // "companyPincode",
     "companyState",
   ];
 

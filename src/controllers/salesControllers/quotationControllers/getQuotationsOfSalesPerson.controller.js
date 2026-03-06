@@ -18,7 +18,7 @@ const getQuotationsOfSalesPerson = asyncHandler(async (request, response) => {
             companyAddressLine1: 1,
             companyCity: 1,
             companyState: 1,
-            companyPincode: 1,
+            // companyPincode: 1,
             createdAt: 1,
             updatedAt: 1,
             quotations: {

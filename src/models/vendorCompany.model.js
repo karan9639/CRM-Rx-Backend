@@ -25,11 +25,11 @@ const vendorCompanySchema = new Schema({
       trim: true,
     },
 
-    vendorCompanyPincode: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+    // vendorCompanyPincode: {
+    //   type: String,
+    //   required: false,
+    //   trim: true,
+    // },
 
     vendorCompanyCreatedBy: {
       type: mongoose.Schema.Types.ObjectId,

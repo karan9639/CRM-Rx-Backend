@@ -26,11 +26,11 @@ const companySchema = new Schema(
       trim: true,
     },
 
-    companyPincode: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+    // companyPincode: {
+    //   type: String,
+    //   required: false,
+    //   trim: true,
+    // },
 
     quotations: [
       {
@@ -79,7 +79,7 @@ const companySchema = new Schema(
   { timestamps: true }
 );
 
-companySchema.index({ companyPincode: 1 });
+// companySchema.index({ companyPincode: 1 });
 companySchema.index({ companyState: 1 });
 companySchema.index({ companyCity: 1 });
 companySchema.index({ companyCreatedBy: 1 });

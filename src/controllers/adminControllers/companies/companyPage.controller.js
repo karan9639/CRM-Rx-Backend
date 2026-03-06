@@ -7,7 +7,7 @@ const companyPage = asyncHandler(async (req, res) => {
     "companyName",
     "companyCity",
     "companyState",
-    "companyPincode",
+    // "companyPincode",
   ];
 
   const page = Number(queryParams.page) || 1;

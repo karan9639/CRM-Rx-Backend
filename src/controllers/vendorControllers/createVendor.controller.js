@@ -10,7 +10,7 @@ const createVendor = asyncHandler(async (request, response) => {
         vendorCompanyAddressLine,
         vendorCompanyCity,
         vendorCompanyState,
-        vendorCompanyPincode,
+        // vendorCompanyPincode,
     };
 
     let vendorData = {};

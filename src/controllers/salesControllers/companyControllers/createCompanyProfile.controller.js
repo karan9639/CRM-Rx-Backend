@@ -6,7 +6,7 @@ const createCompanyProfile = asyncHandler(async (req, res) => {
     companyName,
     companyAddressLine1,
     companyCity,
-    companyPincode,
+    // companyPincode,
     companyState,
   } = req.body;
   if (
@@ -14,7 +14,7 @@ const createCompanyProfile = asyncHandler(async (req, res) => {
       companyName,
       companyAddressLine1,
       companyCity,
-      companyPincode,
+      // companyPincode,
       companyState,
     ].some(
       (inputField) =>
@@ -32,7 +32,7 @@ const createCompanyProfile = asyncHandler(async (req, res) => {
     companyName,
     companyAddressLine1,
     companyCity,
-    companyPincode,
+    // companyPincode,
     companyState,
     companyCreatedBy: req.user?._id,
   });
