@@ -1,7 +1,7 @@
 import { apiError, apiResponse, asyncHandler, Vendor } from "../salesControllers/allImports.js";
 
 const createVendor = asyncHandler(async (request, response) => {
-    const {vendorName, vendorPhone, vendorEmail, vendorCompanyName, vendorCompanyAddressLine, vendorCompanyCity, vendorCompanyState, vendorCompanyPincode} = request.body;
+    const {vendorName, vendorPhone, vendorEmail, vendorCompanyName, vendorCompanyAddressLine, vendorCompanyCity, vendorCompanyState,} = request.body;
 
     const requiredFields = {
         vendorName,
@@ -10,7 +10,6 @@ const createVendor = asyncHandler(async (request, response) => {
         vendorCompanyAddressLine,
         vendorCompanyCity,
         vendorCompanyState,
-        // vendorCompanyPincode,
     };
 
     let vendorData = {};
