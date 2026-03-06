@@ -37,7 +37,7 @@ const searchOrFilterCompanyVisits = asyncHandler(async (req, res) => {
 
     const filteredCompanyVisits = await CompanyVisit.find(filter)
     .populate("salesPerson", "fullname email phone image")
-    .populate("company", "companyName companyCity companyState companyPincode")
+    .populate("company", "companyName companyCity companyState")
     .sort({createdAt: -1})
     .skip(skip)
     .limit(limit);

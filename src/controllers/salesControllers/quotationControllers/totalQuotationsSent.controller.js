@@ -61,7 +61,6 @@ const totalQuotationsSent = asyncHandler(async (request, response) => {
                 companyAddressLine1: { $first: "$companyAddressLine1" },
                 companyCity: { $first: "$companyCity" },
                 companyState: { $first: "$companyState" },
-                companyPincode: { $first: "$companyPincode" },
                 companyCreatedBy: { $first: "$companyCreatedBy" },
                 createdAt: { $first: "$createdAt" },
                 updatedAt: { $first: "$updatedAt" },

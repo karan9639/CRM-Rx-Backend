@@ -49,12 +49,6 @@ const vendorSchema = new Schema({
       trim: true,
     },
 
-    vendorCompanyPincode: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
     vendorCreatedBy: {
         type: Schema.Types.ObjectId,
         ref: "User",

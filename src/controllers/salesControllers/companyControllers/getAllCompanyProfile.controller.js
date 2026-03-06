@@ -7,7 +7,6 @@ const getAllCompaniesProfile = asyncHandler(async (req, res) => {
     "companyName",
     "companyCity",
     "companyState",
-    "companyPincode",
   ];
 
   const page = Number(queryParams.page) || 1;
@@ -31,13 +30,6 @@ const getAllCompaniesProfile = asyncHandler(async (req, res) => {
   if (queryParams.companyState) {
     filter.companyState = {
       $regex: queryParams.companyState,
-      $options: "i",
-    };
-  }
-
-  if (queryParams.companyPincode) {
-    filter.companyPincode = {
-      $regex: queryParams.companyPincode,
       $options: "i",
     };
   }
