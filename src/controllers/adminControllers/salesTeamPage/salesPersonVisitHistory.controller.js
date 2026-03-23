@@ -46,6 +46,15 @@ const salesPersonVisitHistory = asyncHandler(async (request, response) => {
 
         {
             $lookup: {
+                from: "companypeople",
+                localField: "contactPerson",
+                foreignField: "_id",
+                as: "contactPersons"
+            }
+        },
+
+        {
+            $lookup: {
                 from: "companies",
                 let: {companyId: "$company"},
                 pipeline: [
