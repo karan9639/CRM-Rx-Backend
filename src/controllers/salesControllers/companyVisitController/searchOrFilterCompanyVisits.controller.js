@@ -2,13 +2,13 @@ import mongoose from "mongoose";
 import { apiResponse, asyncHandler, CompanyVisit } from "../allImports.js";
 
 const searchOrFilterCompanyVisits = asyncHandler(async (req, res) => {
-    const {status, outcome, meetingType, company} = req.query;
+    const {outcome, meetingType, company} = req.query;
 
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 10;
     const skip = (page - 1) * limit;
 
-    if (!status && !outcome && !meetingType && !company) {
+    if (!outcome && !meetingType && !company) {
         throw new apiError(400, "Select at least one field to filter");
     }
 
@@ -16,9 +16,9 @@ const searchOrFilterCompanyVisits = asyncHandler(async (req, res) => {
         salesPerson: new mongoose.Types.ObjectId(req.user._id)
     };
 
-    if (status) {
-        filter.status = { $regex: new RegExp(`^${status}$`, "i") };
-    };
+    // if (status) {
+    //     filter.status = { $regex: new RegExp(`^${status}$`, "i") };
+    // };
 
     if (outcome) {
         filter.outcome = { $regex: new RegExp(`^${outcome}$`, "i") };

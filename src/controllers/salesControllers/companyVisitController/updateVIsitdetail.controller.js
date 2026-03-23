@@ -16,7 +16,7 @@ const updateVisitedetail = asyncHandler(async (req, res) => {
     "potentialOrderValue",
     "nextFollowupDate",
     "additionalNotes",
-    "status",
+    // "status",
   ];
 
   const updatedDetails = {};

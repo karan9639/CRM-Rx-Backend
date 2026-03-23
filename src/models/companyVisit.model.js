@@ -14,11 +14,12 @@ const companyVisitSchema = new mongoose.Schema(
         required: true,
     },
 
-    status: {
-        type: String,
-        enum: ["PENDING", "IN_PROGRESS", "COMPLETED"],
-        default: "PENDING",
-    },
+    // status: {
+    //     type: String,
+    //     enum: ["PENDING", "IN_PROGRESS", "COMPLETED"],
+    //     required: false,
+    //     // default: "PENDING",
+    // },
 
     //CHECK-IN (Step-1)----------------------------------------------------------------------------------------------------------
     checkIn: {
@@ -51,10 +52,10 @@ const companyVisitSchema = new mongoose.Schema(
     meetingType: {
         type: String,
         trim: true,
-        enum: ["IN_PERSON", "PHONE_CALL", "VIDEO_CALL", "SITE_VISIT"],
-        required: function () {
-            return this.status === "COMPLETED";
-        },
+        enum: ["OFFICE", "PHONE_CALL", "VIDEO_CALL", "SITE_VISIT"],
+        // required: function () {
+        //     return this.status === "COMPLETED";
+        // },
     },
 
     referredthrough: {
@@ -81,10 +82,10 @@ const companyVisitSchema = new mongoose.Schema(
     outcome: {
         type: String,
         // enum: ["Interested", "Not Interested", "Follow-up Needed", "Deal Closed", "No Meeting"],
-        enum: ["Introduction", "Specification", "Quotation", "Negotiation", "Order/PO", "Payment", "Delivery", "Feedback", "Interested", "Not Interested", "Follow-up Needed", "Deal Closed", "No Meeting"],
-        required: function () {
-            return this.status === "COMPLETED";
-        },
+        enum: ["Introduction", "Measurement", "Sampling", "Specification", "Quotation", "Negotiation", "Order/PO", "Payment", "Delivery", "Feedback", "Interested", "Not Interested", "Follow-up Needed", "Deal Closed", "No Meeting"],
+        // required: function () {
+        //     return this.status === "COMPLETED";
+        // },
     },
 
     clientFeedback: {
@@ -135,7 +136,7 @@ companyVisitSchema.index({ "checkIn.location": "2dsphere" });
 companyVisitSchema.index({ "checkOut.location": "2dsphere" });
 companyVisitSchema.index({ salesPerson: 1 });
 companyVisitSchema.index({company: 1});
-companyVisitSchema.index({status: 1});
+// companyVisitSchema.index({status: 1});
 companyVisitSchema.index({meetingType: 1});
 companyVisitSchema.index({outcome: 1});
 companyVisitSchema.index({nextFollowupDate: 1});

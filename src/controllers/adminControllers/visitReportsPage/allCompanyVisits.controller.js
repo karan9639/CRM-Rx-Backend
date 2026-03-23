@@ -21,7 +21,7 @@ const allCompanyVisits = asyncHandler(async (req, res) => {
     match.company = new mongoose.Types.ObjectId(req.query.company);
   }
 
-  if (req.query.status) match.status = req.query.status;
+  // if (req.query.status) match.status = req.query.status;
   if (req.query.meetingType) match.meetingType = req.query.meetingType;
   if (req.query.outcome) match.outcome = req.query.outcome;
 

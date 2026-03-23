@@ -17,7 +17,7 @@ const createVisitDetails = asyncHandler(async (req, res) => {
     potentialOrderValue,
     nextFollowupDate,
     additionalNotes,
-    status,
+    // status,
     longitude,
     latitude,
     accuracy,
@@ -33,23 +33,23 @@ const createVisitDetails = asyncHandler(async (req, res) => {
     throw new apiError(400, "Longitude, latitude and accuracy are required");
   }
 
-  if(outcome){
-    if(outcome === "Follow-up Needed" || outcome === "Interested"){
-      status = "IN_PROGRESS"
-    }
-    else if(outcome === "Not Interested" || outcome === "Deal Closed"){
-      status = "COMPLETED"
-    }
+  // if(outcome){
+  //   if(outcome === "Follow-up Needed" || outcome === "Interested"){
+  //     status = "IN_PROGRESS"
+  //   }
+  //   else if(outcome === "Not Interested" || outcome === "Deal Closed"){
+  //     status = "COMPLETED"
+  //   }
 
-    else if(outcome === "No Meeting"){
-      status = "PENDING"
-    }
-  }
+  //   else if(outcome === "No Meeting"){
+  //     status = "PENDING"
+  //   }
+  // }
 
   const companyVisitDetails = await CompanyVisit.create({
     salesPerson: req.user?._id,
     company,
-    status,
+    // status,
     contactPerson,
     meetingType,
     referredthrough,

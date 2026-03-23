@@ -16,9 +16,9 @@ const todaysSchedule = asyncHandler(async (req, res) => {
     {
       $facet: {
         todaysVisit: [],
-        COMPLETED: [{ $match: { status: "COMPLETED" } }],
-        IN_PROGRESS: [{ $match: { status: "IN_PROGRESS" } }],
-        PENDING: [{ $match: { status: "PENDING" } }],
+        // COMPLETED: [{ $match: { status: "COMPLETED" } }],
+        // IN_PROGRESS: [{ $match: { status: "IN_PROGRESS" } }],
+        // PENDING: [{ $match: { status: "PENDING" } }],
         myVisits: [{ $match: { user: req.user?._id } }],
       },
     },
