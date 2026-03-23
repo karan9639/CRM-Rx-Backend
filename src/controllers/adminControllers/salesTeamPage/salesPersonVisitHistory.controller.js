@@ -49,7 +49,7 @@ const salesPersonVisitHistory = asyncHandler(async (request, response) => {
                 from: "companypeople",
                 localField: "contactPerson",
                 foreignField: "_id",
-                as: "contactPersons"
+                as: "contactPersonDetails"
             }
         },
 
