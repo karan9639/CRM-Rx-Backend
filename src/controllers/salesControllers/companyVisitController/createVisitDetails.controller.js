@@ -21,9 +21,11 @@ const createVisitDetails = asyncHandler(async (req, res) => {
     longitude,
     latitude,
     accuracy,
-    checkInTime,
-    checkOutTime
+    checkIn,
+    checkOut
   } = req.body;
+
+  console.log("req.body", req.body);
 
   const { firstCompanyVisitId } = req?.params;
 
@@ -48,8 +50,8 @@ const createVisitDetails = asyncHandler(async (req, res) => {
   //   }
   // }
 
-  if (checkInTime && checkOutTime) {
-    if (new Date(checkOutTime) < new Date(checkInTime)) {
+  if (checkIn && checkOut) {
+    if (new Date(checkOut) < new Date(checkIn)) {
       throw new apiError(400, "Checkout cannot be before checkin");
     }
   }
@@ -76,7 +78,7 @@ const createVisitDetails = asyncHandler(async (req, res) => {
         coordinates: [longitude, latitude], // IMPORTANT ORDER
       },
       accuracy,
-      checkedInAt: checkInTime ? new Date(checkInTime) : new Date(),
+      checkedInAt: checkIn?.checkedInAt ? new Date(checkIn.checkedInAt) : new Date(),
     },
     checkOut: {
         location: {
@@ -84,7 +86,7 @@ const createVisitDetails = asyncHandler(async (req, res) => {
             coordinates: [longitude, latitude]
         },
         accuracy,
-        checkedOutAt: checkOutTime ? new Date(checkOutTime) : null,
+        checkedOutAt: checkOut?.checkedOutAt ? new Date(checkOut.checkedOutAt) : null,
     }
   });
 
