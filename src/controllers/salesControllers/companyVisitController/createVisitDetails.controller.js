@@ -21,6 +21,8 @@ const createVisitDetails = asyncHandler(async (req, res) => {
     longitude,
     latitude,
     accuracy,
+    checkInTime,
+    checkOutTime
   } = req.body;
 
   const { firstCompanyVisitId } = req?.params;
@@ -46,6 +48,12 @@ const createVisitDetails = asyncHandler(async (req, res) => {
   //   }
   // }
 
+  if (checkInTime && checkOutTime) {
+    if (new Date(checkOutTime) < new Date(checkInTime)) {
+      throw new apiError(400, "Checkout cannot be before checkin");
+    }
+  }
+
   const companyVisitDetails = await CompanyVisit.create({
     salesPerson: req.user?._id,
     company,
@@ -68,7 +76,7 @@ const createVisitDetails = asyncHandler(async (req, res) => {
         coordinates: [longitude, latitude], // IMPORTANT ORDER
       },
       accuracy,
-      checkedInAt: new Date(),
+      checkedInAt: checkInTime ? new Date(checkInTime) : new Date(),
     },
     checkOut: {
         location: {
@@ -76,7 +84,7 @@ const createVisitDetails = asyncHandler(async (req, res) => {
             coordinates: [longitude, latitude]
         },
         accuracy,
-        checkedOutAt: new Date()
+        checkedOutAt: checkOutTime ? new Date(checkOutTime) : null,
     }
   });
 
