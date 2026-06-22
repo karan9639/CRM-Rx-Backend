@@ -8,16 +8,26 @@ const updateCompanyPersonProfile = asyncHandler(async (req, res) => {
   if (!isValidObjectId(companyPersonId)) {
     throw new apiError(400, "Invalid Object Id");
   }
+
   const allowedFields = ["email", "fullname", "role", "phone"];
   const updatedFields = {};
 
   for (const field of allowedFields) {
-    const value = req.body?.[field];
-    if (value === undefined || value.toString().trim() === "") {
-      throw new apiError(400, `${value} is required`);
+    if (req.body[field] !== undefined) {
+      const value = req.body[field];
+
+      if (
+        typeof value === "string" &&
+        value.trim() === ""
+      ) {
+        throw new apiError(400, `${field} cannot be empty`);
+      }
+
+      updatedFields[field] =
+        typeof value === "string" ? value.trim() : value;
     }
-    updatedFields[field] = typeof value === "string" ? value.trim() : value;
   }
+  
   if (Object.keys(updatedFields).length === 0) {
     throw new apiError(400, "No valid fields provided for update");
   }
