@@ -31,11 +31,11 @@ const companyVisitSchema = new mongoose.Schema(
             },
             coordinates: {
                 type: [Number],
-                required: true,
+                // required: true,
             },
         },
-        accuracy: {type: Number, required: true},
-        checkedInAt: {type: Date, required: true},
+        accuracy: {type: Number},
+        checkedInAt: {type: Date},
     },
 
     //VISIT DETAILS (Step 2)----------------------------------------------------------------------------------------------------

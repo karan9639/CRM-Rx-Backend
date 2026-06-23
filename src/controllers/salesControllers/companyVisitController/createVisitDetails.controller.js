@@ -1,5 +1,11 @@
 import { isValidObjectId } from "mongoose";
-import { apiError, apiResponse, asyncHandler, CompanyVisitFollowUp, CompanyVisit } from "../allImports.js";
+import {
+  apiError,
+  apiResponse,
+  asyncHandler,
+  CompanyVisitFollowUp,
+  CompanyVisit,
+} from "../allImports.js";
 // import { CompanyVisit } from "../../../models/companyVisit.model.js";
 
 const createVisitDetails = asyncHandler(async (req, res) => {
@@ -22,7 +28,7 @@ const createVisitDetails = asyncHandler(async (req, res) => {
     latitude,
     accuracy,
     checkIn,
-    checkOut
+    checkOut,
   } = req.body;
 
   console.log("req.body", req.body);
@@ -30,9 +36,10 @@ const createVisitDetails = asyncHandler(async (req, res) => {
   const { firstCompanyVisitId } = req?.params;
 
   if (
-    longitude === undefined ||
-    latitude === undefined ||
-    accuracy === undefined
+    (checkIn || checkOut) &&
+    (longitude === undefined ||
+      latitude === undefined ||
+      accuracy === undefined)
   ) {
     throw new apiError(400, "Longitude, latitude and accuracy are required");
   }
@@ -72,25 +79,40 @@ const createVisitDetails = asyncHandler(async (req, res) => {
     potentialOrderValue,
     nextFollowupDate,
     additionalNotes,
-    checkIn: {
-      location: {
-        type: "Point",
-        coordinates: [longitude, latitude], // IMPORTANT ORDER
-      },
-      accuracy,
-      checkedInAt: checkIn?.checkedInAt ? new Date(checkIn.checkedInAt) : new Date(),
-    },
-    checkOut: {
+
+    ...(checkIn && {
+      checkIn: {
         location: {
-            type: "Point",
-            coordinates: [longitude, latitude]
+          type: "Point",
+          coordinates: [longitude, latitude], // IMPORTANT ORDER
         },
         accuracy,
-        checkedOutAt: checkOut?.checkedOutAt ? new Date(checkOut.checkedOutAt) : null,
-    }
+        checkedInAt: checkIn?.checkedInAt
+          ? new Date(checkIn.checkedInAt)
+          : new Date(),
+      },
+    }),
+
+    ...(checkOut && {
+      checkOut: {
+        location: {
+          type: "Point",
+          coordinates: [longitude, latitude],
+        },
+        accuracy,
+        checkedOutAt: checkOut?.checkedOutAt
+          ? new Date(checkOut.checkedOutAt)
+          : null,
+      },
+    }),
   });
 
-  if(firstCompanyVisitId && typeof firstCompanyVisitId === "string" && firstCompanyVisitId.trim() !== "" && isValidObjectId(firstCompanyVisitId)){
+  if (
+    firstCompanyVisitId &&
+    typeof firstCompanyVisitId === "string" &&
+    firstCompanyVisitId.trim() !== "" &&
+    isValidObjectId(firstCompanyVisitId)
+  ) {
     // const foundCompanyVisitFollowUp = await CompanyVisitFollowUp.findOne({firstCompanyVisit: firstCompanyVisitId});
     await CompanyVisitFollowUp.findOneAndUpdate(
       {
@@ -104,14 +126,14 @@ const createVisitDetails = asyncHandler(async (req, res) => {
 
         $addToSet: {
           followUps: companyVisitDetails._id,
-        }
+        },
       },
 
       {
         new: true,
         upsert: true,
       }
-    )
+    );
   }
 
   res
