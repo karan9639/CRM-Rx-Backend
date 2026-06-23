@@ -23,19 +23,17 @@ const companyVisitSchema = new mongoose.Schema(
 
     //CHECK-IN (Step-1)----------------------------------------------------------------------------------------------------------
     checkIn: {
-        location: {
-            type: {
-                type: String,
-                enum: ["Point"],
-                default: "Point",
-            },
-            coordinates: {
-                type: [Number],
-                // required: true,
-            },
+    location: {
+        type: {
+        type: String,
+        enum: ["Point"],
         },
-        accuracy: {type: Number},
-        checkedInAt: {type: Date},
+        coordinates: {
+        type: [Number],
+        },
+    },
+    accuracy: Number,
+    checkedInAt: Date,
     },
 
     //VISIT DETAILS (Step 2)----------------------------------------------------------------------------------------------------
@@ -114,18 +112,17 @@ const companyVisitSchema = new mongoose.Schema(
 
     //CHECK-OUT (Step-3))----------------------------------------------------------------------------------------------------
     checkOut: {
-        location: {
-            type: {
-                type: String,
-                enum: ["Point"],
-                default: "Point",
-            },
-            coordinates: {
-                type: [Number],
-            },
+    location: {
+        type: {
+        type: String,
+        enum: ["Point"],
         },
-        accuracy: Number,
-        checkedOutAt: Date,
+        coordinates: {
+        type: [Number],
+        },
+    },
+    accuracy: Number,
+    checkedOutAt: Date,
     },
 },
 { timestamps: true }
